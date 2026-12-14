@@ -337,6 +337,85 @@ details[open] .plus {
   animation: intro-settle 0.45s cubic-bezier(0.165, 0.84, 0.44, 1) 1.67s backwards;
 }
 
+/*
+ * Scroll animations, driven by the scroll itself (no script): headlines rise out of a mask like the
+ * hero's, text and cards settle in as they come up the window, the hero sinks back as you leave it,
+ * and the white levels section grows to the window's edges. `--i` staggers items in one row. Where
+ * the browser can't tie animations to scrolling, or motion is reduced, everything simply stays put.
+ * `both` holds each piece at its start until its turn, so nothing is hidden once it has been passed.
+ */
+@keyframes reveal-rise {
+  from {
+    opacity: 0.001;
+    translate: 0 2.2rem;
+  }
+}
+
+@keyframes reveal-mask {
+  from {
+    opacity: 0.001;
+    translate: 0 0.55em;
+    clip-path: inset(100% 0 -0.3em 0);
+  }
+  to {
+    clip-path: inset(-0.3em 0 -0.3em 0);
+  }
+}
+
+@keyframes reveal-pop {
+  from {
+    opacity: 0.001;
+    scale: 0.6;
+  }
+}
+
+@keyframes reveal-widen {
+  from {
+    clip-path: inset(0 max(1rem, 4vw) round 2.5rem);
+  }
+  to {
+    clip-path: inset(0 0 round 0);
+  }
+}
+
+@keyframes hero-leave {
+  to {
+    opacity: 0.15;
+    translate: 0 4rem;
+    scale: 0.97;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal] {
+      animation: reveal-rise linear both;
+      animation-timeline: view();
+      animation-range: cover calc(var(--i, 0) * 3%) cover calc(22% + var(--i, 0) * 3%);
+    }
+
+    [data-reveal='mask'] {
+      animation-name: reveal-mask;
+    }
+
+    [data-reveal='pop'] {
+      animation-name: reveal-pop;
+    }
+
+    [data-reveal='widen'] {
+      animation-name: reveal-widen;
+      animation-range: entry 0% entry 18rem;
+    }
+
+    /* Over the page's first 70% of a window of scrolling, however tall the hero is. */
+    [data-leave] {
+      animation: hero-leave linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 70vh;
+    }
+  }
+}
+
 /* Reduced motion: no breathing, no rising lines; fades and colour changes stay. */
 @media (prefers-reduced-motion: reduce) {
   html {

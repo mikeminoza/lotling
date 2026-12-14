@@ -26,12 +26,14 @@ function NavAction() {
  * to a section stay plain <a>s: the browser's own jump fires hashchange, which the form listens for.
  */
 export function Nav() {
+  // Screens shows only where the header has room for six links; it's right below the hero anyway.
   const sections = [
-    ['/#sync', 'MetaTrader 5'],
-    ['/#insights', 'Insights'],
-    ['/#levels', 'Levels'],
-    ['/#faq', 'Questions'],
-    ['/#contact', 'Contact'],
+    ['/#app', 'Screens', 'hidden lg:inline'],
+    ['/#sync', 'MetaTrader 5', ''],
+    ['/#insights', 'Insights', ''],
+    ['/#levels', 'Levels', ''],
+    ['/#faq', 'Questions', ''],
+    ['/#contact', 'Contact', ''],
   ];
   return (
     <header className="sticky top-0 z-50 border-b border-white/5 bg-paper/85 backdrop-blur-xl">
@@ -43,8 +45,8 @@ export function Nav() {
           </span>
         </Link>
         <nav className="hidden items-center gap-7 text-sm text-muted md:flex" aria-label="Sections">
-          {sections.map(([href, label]) => (
-            <a key={href} className="transition-colors hover:text-ink" href={href}>
+          {sections.map(([href, label, show]) => (
+            <a key={href} className={`whitespace-nowrap transition-colors hover:text-ink ${show}`} href={href}>
               {label}
             </a>
           ))}

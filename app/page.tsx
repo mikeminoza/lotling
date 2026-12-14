@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 
+import { AppScreens } from '@/components/app-screens';
 import { CostumeWall } from '@/components/costume-wall';
 import { DayDemo } from '@/components/day-demo';
 import { MessageForm } from '@/components/message-form';
@@ -16,6 +17,7 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
+        <Screens />
         <TradesIn />
         <Insights />
         <Rules />
@@ -48,10 +50,10 @@ function phonesAnswer(): string {
 
 function Hero() {
   return (
-    <section id="top" className="visor-field relative overflow-hidden">
+    <section id="top" className="visor-field relative overflow-clip">
       <div className="scanlines pointer-events-none absolute inset-0" aria-hidden="true" />
       <Container className="relative">
-        <div className="grid items-center gap-14 pt-14 pb-20 sm:pt-20 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-10 lg:pt-24 lg:pb-28">
+        <div data-leave className="grid items-center gap-14 pt-14 pb-20 sm:pt-20 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-10 lg:pt-24 lg:pb-28">
           <div>
             <h1 className="display h1">
               <span className="line">
@@ -93,15 +95,36 @@ function Hero() {
 function SectionHead({ title, children, tone = 'dark' }: { title: string; children?: ReactNode; tone?: 'dark' | 'light' }) {
   return (
     <div className="max-w-[44rem]">
-      <h2 className="display h2">{title}</h2>
-      {children && <p className={`lede mt-5 ${tone === 'dark' ? 'text-muted' : 'text-outline/70'}`}>{children}</p>}
+      <h2 data-reveal="mask" className="display h2">
+        {title}
+      </h2>
+      {children && (
+        <p data-reveal className={`lede mt-5 ${tone === 'dark' ? 'text-muted' : 'text-outline/70'}`}>
+          {children}
+        </p>
+      )}
     </div>
+  );
+}
+
+function Screens() {
+  return (
+    <section id="app" className="py-24 sm:py-32 lg:pb-16">
+      <Container>
+        <SectionHead title="See inside the app">
+          Real screens from Lotling, filled with the sample trades you can load in the app with one tap.
+        </SectionHead>
+        <div className="mt-14 lg:mt-4">
+          <AppScreens />
+        </div>
+      </Container>
+    </section>
   );
 }
 
 function TradesIn() {
   return (
-    <section id="sync" className="py-24 sm:py-32">
+    <section id="sync" className="border-t border-rule py-24 sm:py-32">
       <Container>
         <SectionHead title="Your trades come in on their own">
           Connect MetaTrader 5 once, import from any other broker, or type a trade in seconds. Each one lands in the same
@@ -111,12 +134,14 @@ function TradesIn() {
         <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
           <div>
             <ChartMock />
-            <h3 className="h3 mt-8">MetaTrader 5, automatically</h3>
-            <p className="mt-3 max-w-[34rem] text-muted">
+            <h3 data-reveal className="h3 mt-8">
+              MetaTrader 5, automatically
+            </h3>
+            <p data-reveal className="mt-3 max-w-[34rem] text-muted">
               Put the Lotling EA on any chart and type the code it shows into the app. Closed positions arrive within about 30
               seconds, with your broker’s own profit, commission and swap.
             </p>
-            <p className="mt-3 max-w-[34rem] text-muted">It only reads closed positions. It never places, changes or closes a trade.</p>
+            <p data-reveal className="mt-3 max-w-[34rem] text-muted">It only reads closed positions. It never places, changes or closes a trade.</p>
             {!prelaunch && (
               <a href={EA_URL} download className="mt-5 inline-flex font-semibold text-gain underline-offset-4 hover:underline">
                 Download the EA for MT5 desktop
@@ -125,21 +150,21 @@ function TradesIn() {
           </div>
 
           <div className="grid content-start gap-10 lg:border-l lg:border-rule lg:pl-16">
-            <div>
+            <div data-reveal>
               <h3 className="h3">Any broker’s export</h3>
               <p className="mt-3 text-muted">
                 Import a CSV, an Excel file or MT5’s history report, or paste rows straight from a spreadsheet. Columns are matched
                 by name, and trades you already have are skipped.
               </p>
             </div>
-            <div>
+            <div data-reveal>
               <h3 className="h3">Or type it in</h3>
               <p className="mt-3 text-muted">
                 Symbol, side, entry, exit, size and stop. P&amp;L and R update as you type, and a symbol you’ve traded before
                 starts with its usual size and fees.
               </p>
             </div>
-            <div>
+            <div data-reveal>
               <h3 className="h3">Works offline</h3>
               <p className="mt-3 text-muted">
                 Everything saves on your phone first and uploads when you’re back online, in the order you made it.
@@ -160,7 +185,7 @@ function ChartMock() {
     [24, 32, 18, 36], [30, 22, 16, 34], [20, 28, 14, 30], [26, 18, 12, 30],
   ];
   return (
-    <div className="overflow-hidden rounded-xl border border-rule bg-[#0d0f12] shadow-2xl shadow-black/40" aria-hidden="true">
+    <div data-reveal className="overflow-hidden rounded-xl border border-rule bg-[#0d0f12] shadow-2xl shadow-black/40" aria-hidden="true">
       <div className="flex items-center gap-2 border-b border-rule bg-[#16181c] px-3 py-2 text-xs text-muted" style={{ fontFamily: 'Tahoma, Verdana, sans-serif' }}>
         <span className="h-2.5 w-2.5 rounded-full bg-[#3a3d44]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#3a3d44]" />
@@ -225,10 +250,12 @@ function Insights() {
           10 trades.
         </SectionHead>
         <div className="mt-14 grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
-          <EquityCurve />
+          <div data-reveal>
+            <EquityCurve />
+          </div>
           <ul className="divide-y divide-rule">
             {FINDINGS.map((f) => (
-              <li key={f.title} className="py-6 first:pt-0">
+              <li key={f.title} data-reveal className="py-6 first:pt-0">
                 <p className={`text-sm font-medium ${f.good ? 'text-gain' : 'text-loss'}`}>{f.good ? 'Working for you' : 'Costing you'}</p>
                 <p className="h3 mt-1.5">{f.title}</p>
                 <p className="figures mt-2 text-muted">{f.detail}</p>
@@ -252,7 +279,9 @@ function Rules() {
             Here’s a month where following them would have kept $1,104.90.
           </SectionHead>
           <div className="mt-10 flex items-center gap-4">
-            <span className="display grid h-16 w-16 place-items-center rounded-2xl bg-gain text-3xl text-paper">B</span>
+            <span data-reveal="pop" className="display grid h-16 w-16 place-items-center rounded-2xl bg-gain text-3xl text-paper">
+              B
+            </span>
             <p className="max-w-[20rem] text-muted">Discipline this week: stops on every trade, one day past the loss limit.</p>
           </div>
         </div>
@@ -277,7 +306,7 @@ const XP = [
 
 function Levels() {
   return (
-    <section id="levels" className="on-helmet bg-helmet py-24 text-outline sm:py-32">
+    <section id="levels" data-reveal="widen" className="on-helmet bg-helmet py-24 text-outline sm:py-32">
       <Container>
         <SectionHead tone="light" title="It levels up on discipline, not profit">
           Plans, reviews, tagged setups and days inside your loss limit earn XP. Its sprout grows into a flower on the way from Rookie to
@@ -293,7 +322,7 @@ function Levels() {
             <h3 className="h3">What earns XP</h3>
             <dl className="mt-5 divide-y divide-outline/10 border-y border-outline/10">
               {XP.map(([xp, what]) => (
-                <div key={what} className="flex items-baseline gap-5 py-3">
+                <div key={what} data-reveal className="flex items-baseline gap-5 py-3">
                   <dt className={`figures w-12 shrink-0 text-right font-semibold ${xp === '0' ? 'text-outline/40' : 'text-accent'}`}>{xp}</dt>
                   <dd>{what}</dd>
                 </div>
@@ -311,7 +340,7 @@ function Levels() {
                 ['Plan ahead', 'A pre-market plan on 3 days', true],
                 ['No tilt', 'Never 3 losses in a row on one day', false],
               ].map(([name, detail, done]) => (
-                <li key={name as string} className="flex items-center gap-4 rounded-2xl bg-white px-4 py-3.5 shadow-[0_1px_0_rgb(21_21_26/0.06)]">
+                <li key={name as string} data-reveal className="flex items-center gap-4 rounded-2xl bg-white px-4 py-3.5 shadow-[0_1px_0_rgb(21_21_26/0.06)]">
                   <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full ${done ? 'bg-accent text-white' : 'border-2 border-outline/15'}`} aria-hidden="true">
                     {done && <CheckIcon />}
                   </span>
@@ -358,7 +387,7 @@ function Cooldown() {
             break is tagged, so you can see what it cost.
           </SectionHead>
           <div className="mt-10 flex items-end gap-6">
-            <Image src="/mascot/hero-sleepy.svg" alt="The mascot napping during a cooldown" width={120} height={188} className="h-auto w-32" />
+            <Image data-reveal="pop" src="/mascot/hero-sleepy.svg" alt="The mascot napping during a cooldown" width={120} height={188} className="h-auto w-32" />
             <div className="mb-8 space-y-2">
               <p className="figures w-fit rounded-full bg-warn/15 px-3.5 py-1.5 text-sm font-semibold text-warn">Cooldown, 14:59 left</p>
               <p className="max-w-[16rem] text-sm text-muted">Your phone gets a notification the moment the third loss is saved.</p>
@@ -371,7 +400,7 @@ function Cooldown() {
             Add a friend with an invite link and you’ll see each other’s week: challenges done, discipline grade and streak.
             Never anyone’s money.
           </SectionHead>
-          <div className="mt-10 rounded-[1.6rem] border border-rule bg-surface p-3">
+          <div data-reveal className="mt-10 rounded-[1.6rem] border border-rule bg-surface p-3">
             <p className="px-3 pt-2 pb-3 text-sm text-muted">This week with your buddies</p>
             <ol>
               {BOARD.map((b, i) => (
@@ -405,10 +434,12 @@ function Private() {
   return (
     <section className="border-t border-rule py-20">
       <Container>
-        <h2 className="display text-[clamp(1.6rem,2.6vw,2.2rem)]">Your journal stays yours</h2>
+        <h2 data-reveal="mask" className="display text-[clamp(1.6rem,2.6vw,2.2rem)]">
+          Your journal stays yours
+        </h2>
         <dl className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-          {items.map(([title, text]) => (
-            <div key={title}>
+          {items.map(([title, text], i) => (
+            <div key={title} data-reveal style={{ '--i': i } as CSSProperties}>
               <dt className="font-semibold">{title}</dt>
               <dd className="mt-1.5 text-muted">{text}</dd>
             </div>
@@ -475,10 +506,12 @@ function Faq() {
   return (
     <section id="faq" className="border-t border-rule py-24 sm:py-32">
       <Container className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-        <h2 className="display h2">Questions</h2>
+        <h2 data-reveal="mask" className="display h2">
+          Questions
+        </h2>
         <div className="divide-y divide-rule border-y border-rule">
           {FAQ.map(({ q, a, rich }) => (
-            <details key={q} className="group">
+            <details key={q} data-reveal className="group">
               <summary className="flex items-center justify-between gap-6 py-5 text-lg font-semibold">
                 {q}
                 <span className="plus grid h-8 w-8 shrink-0 place-items-center rounded-full bg-raised text-muted group-hover:text-ink" aria-hidden="true">
@@ -501,7 +534,9 @@ function Contact() {
     <section id="contact" className="scroll-mt-16 border-t border-rule py-24 sm:py-32">
       <Container className="grid items-start gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
         <div>
-          <h2 className="display h2">Ask, suggest, or report a problem</h2>
+          <h2 data-reveal="mask" className="display h2">
+            Ask, suggest, or report a problem
+          </h2>
           <p className="lede mt-5 text-muted">
             Lotling is made by one person, and every message is read. Ideas from traders shape what gets built next.
           </p>
@@ -521,7 +556,7 @@ function Contact() {
           )}
           <Image src="/mascot/hero-think.svg" alt="" width={120} height={188} className="mt-10 hidden h-auto w-28 lg:block" />
         </div>
-        <div id="early-access" className="scroll-mt-24">
+        <div id="early-access" data-reveal className="scroll-mt-24">
           <MessageForm early={appsSoon.length > 0} soon={appsSoon.length > 0 ? appsSoon.join(' and ') : undefined} />
         </div>
       </Container>
@@ -531,10 +566,14 @@ function Contact() {
 
 function Closing() {
   return (
-    <section className="visor-field relative overflow-hidden border-t border-rule">
+    <section className="visor-field relative overflow-clip border-t border-rule">
       <Container className="flex flex-col items-center py-24 text-center sm:py-32">
-        <Image src="/mascot/hero-wink.svg" alt="" width={120} height={188} className="breathe h-auto w-36" />
-        <h2 className="display h2 mt-6 max-w-[40rem]">Start the journal you’ll actually keep</h2>
+        <div data-reveal="pop">
+          <Image src="/mascot/hero-wink.svg" alt="" width={120} height={188} className="breathe h-auto w-36" />
+        </div>
+        <h2 data-reveal="mask" className="display h2 mt-6 max-w-[40rem]">
+          Start the journal you’ll actually keep
+        </h2>
         <p className="lede mt-5 text-muted">Log today’s trades, write two lines of review, and watch the sprout grow.</p>
         <div className="mt-9">
           <StoreButtons center />
