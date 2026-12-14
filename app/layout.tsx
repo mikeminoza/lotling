@@ -19,7 +19,7 @@ const body = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: `Lotling: ${TAGLINE}`,
+  title: { default: `Lotling: ${TAGLINE}`, template: '%s | Lotling' },
   description: DESCRIPTION,
   applicationName: 'Lotling',
   openGraph: {

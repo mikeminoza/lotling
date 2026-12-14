@@ -1,12 +1,14 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 import { CostumeWall } from '@/components/costume-wall';
 import { DayDemo } from '@/components/day-demo';
-import { HelmetMark } from '@/components/helmet-mark';
 import { HeroIntro } from '@/components/hero-intro';
+import { MessageForm } from '@/components/message-form';
 import { EquityCurve, LevelStrip, RuleBars } from '@/components/scroll-moments';
-import { ANDROID_URL, APP_URL, CONTACT_EMAIL, links } from '@/lib/site';
+import { Container, Footer, Nav } from '@/components/site-chrome';
+import { CONTACT_EMAIL, EARLY_ACCESS, appsOut, appsSoon, prelaunch, webApp } from '@/lib/site';
 
 export default function Home() {
   return (
@@ -21,6 +23,7 @@ export default function Home() {
         <Cooldown />
         <Private />
         <Faq />
+        <Contact />
         <Closing />
       </main>
       <Footer />
@@ -30,65 +33,50 @@ export default function Home() {
 
 // ---------------------------------------------------------------------------------------------
 
-function Container({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`mx-auto w-full max-w-[75rem] px-5 sm:px-8 ${className}`}>{children}</div>;
-}
-
-function Nav() {
-  return (
-    <header className="sticky top-0 z-50 border-b border-white/5 bg-paper/85 backdrop-blur-xl">
-      <Container className="flex h-16 items-center gap-8">
-        <a href="#top" className="flex items-center gap-2.5 font-semibold" aria-label="Lotling, back to the top">
-          <HelmetMark size={30} id="nav-mark" />
-          <span className="display text-lg" style={{ letterSpacing: '-0.01em' }}>
-            Lotling
-          </span>
-        </a>
-        <nav className="hidden items-center gap-7 text-sm text-muted md:flex" aria-label="Sections">
-          <a className="transition-colors hover:text-ink" href="#sync">
-            MetaTrader 5
-          </a>
-          <a className="transition-colors hover:text-ink" href="#insights">
-            Insights
-          </a>
-          <a className="transition-colors hover:text-ink" href="#levels">
-            Levels
-          </a>
-          <a className="transition-colors hover:text-ink" href="#faq">
-            Questions
-          </a>
-        </nav>
-        <a href={links.signUp} className="btn btn-primary ml-auto min-h-10 px-4 text-sm">
-          Open Lotling
-        </a>
-      </Container>
-    </header>
-  );
-}
-
+/**
+ * A button for each phone app that's out (iPhone first), then the web app, and which phones are still
+ * to come. With no app out, the web app is the main button, and with nothing out at all, early access.
+ */
 function StoreButtons({ center = false }: { center?: boolean }) {
   return (
     <div className={`flex flex-wrap items-center gap-3 ${center ? 'justify-center' : ''}`}>
-      {ANDROID_URL ? (
-        <>
-          <a href={ANDROID_URL} className="btn btn-primary">
-            <AndroidIcon />
-            Get the Android app
-          </a>
-          <a href={links.signUp} className="btn btn-quiet">
-            Use it in your browser
-          </a>
-        </>
-      ) : (
-        <>
-          <a href={links.signUp} className="btn btn-primary">
-            Start your journal
-          </a>
-          <span className="px-2 text-sm text-muted">Android app coming soon</span>
-        </>
-      )}
+      {appsOut.map((app, i) => (
+        <a key={app.platform} href={app.url!} className={`btn ${i === 0 ? 'btn-primary' : 'btn-quiet'}`}>
+          Get it for {app.platform}
+        </a>
+      ))}
+      {prelaunch ? (
+        <a href={EARLY_ACCESS} className="btn btn-primary">
+          Get early access
+        </a>
+      ) : webApp && appsOut.length === 0 ? (
+        <a href={webApp.signIn} className="btn btn-primary">
+          Start your journal
+        </a>
+      ) : webApp ? (
+        <a href={webApp.signIn} className="px-2 text-sm font-medium text-ink underline-offset-4 hover:underline">
+          Or use it in your browser
+        </a>
+      ) : null}
+      {appsSoon.length > 0 && <span className="px-2 text-sm text-muted">Coming soon to {appsSoon.join(' and ')}</span>}
     </div>
   );
+}
+
+/** Which phones it runs on, from which apps are out and whether the web app is online. */
+function phonesAnswer(): string {
+  const [soon] = appsSoon;
+  const out = appsOut.map((a) => a.platform);
+  if (!soon)
+    return webApp
+      ? 'Both. Get it for iPhone or Android, or use it in any browser, all with the same account and data.'
+      : 'Both. Get it for iPhone or Android, with the same account and data on each.';
+  const coming = out.length === 0 ? 'The iPhone and Android apps are both coming soon.' : `${out[0]} today, and ${soon} soon.`;
+  if (webApp) {
+    const where = out.length === 0 ? 'in any browser, on your phone or your computer' : `in the browser on ${soon === 'iPhone' ? 'an iPhone' : 'Android'}`;
+    return `${coming} Until then, Lotling works ${where}, with the same account and data.`;
+  }
+  return `${coming} Ask for early access below and you’ll hear the day ${out.length === 0 ? 'they’re' : 'it’s'} out.`;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -164,9 +152,11 @@ function TradesIn() {
               seconds, with your broker’s own profit, commission and swap.
             </p>
             <p className="mt-3 max-w-[34rem] text-muted">It only reads closed positions. It never places, changes or closes a trade.</p>
-            <a href={links.ea} className="mt-5 inline-flex font-semibold text-gain underline-offset-4 hover:underline">
-              Download the EA
-            </a>
+            {webApp && (
+              <a href={webApp.ea} className="mt-5 inline-flex font-semibold text-gain underline-offset-4 hover:underline">
+                Download the EA
+              </a>
+            )}
           </div>
 
           <div className="grid content-start gap-10 lg:border-l lg:border-rule lg:pl-16">
@@ -481,14 +471,14 @@ function Faq() {
       'Does it work for futures, options and crypto?',
       'Yes. Each trade has a multiplier: 1 for shares and crypto, 100 for US equity options, and the point value for futures, like 50 for ES. MT5 trades use the broker’s own profit, commission and swap.',
     ],
-    ['Is there an iPhone app?', 'Not yet. On iPhone, Lotling works in Safari with the same account and data.'],
+    ['Does it work on iPhone and Android?', phonesAnswer()],
     [
       'How do I delete my account?',
       <>
-        In the app, open Account and choose Delete account. Your trades, journal and profile go with it.{' '}
-        <a className="text-gain underline-offset-4 hover:underline" href={links.deleteAccount}>
-          See the steps
-        </a>
+        In the app, open Account and choose Delete account. Your trades, journal and profile go with it. Can’t get in?{' '}
+        <Link className="text-gain underline-offset-4 hover:underline" href="/delete-account">
+          Ask for it to be deleted
+        </Link>
         .
       </>,
     ],
@@ -517,6 +507,39 @@ function Faq() {
   );
 }
 
+function Contact() {
+  return (
+    <section id="contact" className="scroll-mt-16 border-t border-rule py-24 sm:py-32">
+      <Container className="grid items-start gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+        <div>
+          <h2 className="display h2">Ask, suggest, or report a problem</h2>
+          <p className="lede mt-5 text-muted">
+            Lotling is made by one person, and every message is read. Ideas from traders shape what gets built next.
+          </p>
+          {prelaunch && (
+            <p className="mt-5 text-muted">
+              Not out yet? Choose Early access and leave your email. You’ll hear the day it’s ready.
+            </p>
+          )}
+          {CONTACT_EMAIL && (
+            <p className="mt-5 text-muted">
+              Or email{' '}
+              <a className="font-medium text-ink underline-offset-4 hover:underline" href={`mailto:${CONTACT_EMAIL}`}>
+                {CONTACT_EMAIL}
+              </a>
+              .
+            </p>
+          )}
+          <Image src="/mascot/hero-think.svg" alt="" width={120} height={188} className="mt-10 hidden h-auto w-28 lg:block" />
+        </div>
+        <div id="early-access" className="scroll-mt-24">
+          <MessageForm early={appsSoon.length > 0} soon={appsSoon.length > 0 ? appsSoon.join(' and ') : undefined} />
+        </div>
+      </Container>
+    </section>
+  );
+}
+
 function Closing() {
   return (
     <section className="visor-field relative overflow-hidden border-t border-rule">
@@ -532,50 +555,7 @@ function Closing() {
   );
 }
 
-function Footer() {
-  return (
-    <footer className="border-t border-rule py-10 text-sm text-muted">
-      <Container className="flex flex-col gap-6 sm:flex-row sm:items-center">
-        <div className="flex items-center gap-2.5">
-          <HelmetMark size={22} id="footer-mark" />
-          <span>Made by Mike Arthur Miñoza</span>
-        </div>
-        <nav className="flex flex-wrap gap-x-6 gap-y-2 sm:ml-auto" aria-label="Footer">
-          <a className="hover:text-ink" href={APP_URL}>
-            Web app
-          </a>
-          <a className="hover:text-ink" href={links.ea}>
-            MT5 EA
-          </a>
-          <a className="hover:text-ink" href={links.privacy}>
-            Privacy policy
-          </a>
-          <a className="hover:text-ink" href={links.deleteAccount}>
-            Delete account
-          </a>
-          {CONTACT_EMAIL && (
-            <a className="hover:text-ink" href={`mailto:${CONTACT_EMAIL}`}>
-              Contact
-            </a>
-          )}
-        </nav>
-      </Container>
-    </footer>
-  );
-}
-
 // ---------------------------------------------------------------------------------------------
-
-function AndroidIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.69-.4l-1.86 3.22A11.4 11.4 0 0 0 12 8.13c-1.77 0-3.43.39-4.89 1l-1.86-3.23a.4.4 0 1 0-.69.4L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52ZM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z"
-      />
-    </svg>
-  );
-}
 
 function CheckIcon() {
   return (
