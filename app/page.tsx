@@ -76,7 +76,7 @@ function Hero() {
               <StoreButtons />
             </div>
             <p data-intro="fade" className="mt-5 text-sm text-muted" style={{ animationDelay: '670ms' }}>
-              Free. Syncs with MetaTrader 5, and imports any broker’s CSV.
+              Free. Syncs with MetaTrader 5 and imports any broker’s CSV.
             </p>
           </div>
           <div className="mx-auto w-full max-w-[30rem] lg:mr-0">
@@ -212,7 +212,7 @@ const FINDINGS = [
     good: true,
     title: '“Breakout” is your best setup',
     detail: '+$1,846.20 over 22 trades, winning 64% of them.',
-    action: 'Give it your full size, and trade the setups that don’t pay smaller.',
+    action: 'Give it your full size, and trade smaller on the setups that don’t pay.',
   },
 ];
 
@@ -280,7 +280,7 @@ function Levels() {
     <section id="levels" className="on-helmet bg-helmet py-24 text-outline sm:py-32">
       <Container>
         <SectionHead tone="light" title="It levels up on discipline, not profit">
-          Plans, reviews, stops and days inside your loss limit earn XP. Its sprout grows into a flower on the way from Rookie to
+          Plans, reviews, tagged setups and days inside your loss limit earn XP. Its sprout grows into a flower on the way from Rookie to
           Legend, and its rank ring changes from Iron to a slowly turning rainbow.
         </SectionHead>
 
@@ -303,7 +303,7 @@ function Levels() {
           <div>
             <h3 className="h3">Three challenges every Monday</h3>
             <p className="mt-3 text-outline/70">
-              Picked from where last week was weakest, and said why: “Picked for you: 3 of 8 trades last week had no stop.”
+              Picked from where last week was weakest, each with the reason: “Picked for you: 3 of 8 trades last week had no stop.”
             </p>
             <ul className="mt-6 space-y-3">
               {[
@@ -397,9 +397,9 @@ function Cooldown() {
 
 function Private() {
   const items = [
-    ['No ads, no tracking', 'No analytics either, and your data is never sold.'],
-    ['Locked to you', 'Face ID or your fingerprint on your phone, and only your account can read your trades.'],
-    ['Read-only MT5', 'The EA sends closed positions and nothing else. It can’t trade.'],
+    ['No ads, no trackers', 'No ad or analytics tools, and your data is never sold. Lotling only counts the days the app is opened.'],
+    ['Locked to you', 'Face ID or your fingerprint on your phone. Nobody else reads your trades, unless you ask for a copy of your data.'],
+    ['Read-only MT5', 'The EA only reads closed positions. It can’t place, change or close a trade.'],
     ['Delete it any time', 'Remove your account and everything in it from the app.'],
   ];
   return (
@@ -441,7 +441,7 @@ const FAQ: (Answered & { rich?: ReactNode })[] = [
   },
   {
     q: 'Which brokers work?',
-    a: 'Any broker on MetaTrader 5 syncs automatically through the EA on MT5 desktop. Every other broker works through its CSV or Excel export, or MT5’s history report.',
+    a: 'Any broker on MetaTrader 5 syncs automatically through the EA on MT5 desktop, or imports from MT5’s history report. Every other broker works through its CSV or Excel export.',
   },
   {
     q: 'Does it work with MetaTrader 4?',
@@ -452,8 +452,8 @@ const FAQ: (Answered & { rich?: ReactNode })[] = [
     a: 'No. It only reads positions after they close and sends them to your Lotling account. It never places, changes or closes a trade, and you can remove it from the chart any time.',
   },
   {
-    q: 'Does it work for futures, options and crypto?',
-    a: 'Yes. Each trade has a multiplier: 1 for shares and crypto, 100 for US equity options, and the point value for futures, like 50 for ES. MT5 trades use the broker’s own profit, commission and swap.',
+    q: 'Does it work for forex, futures, options and crypto?',
+    a: 'Yes. Forex, CFDs and anything else traded on MetaTrader 5 come in with the broker’s own profit, commission and swap. Trades you type or import have a multiplier: 1 for shares and crypto, 100 for US equity options, and the point value for futures, like 50 for ES.',
   },
   { q: 'Does it work on Android and iPhone?', a: phonesAnswer() },
   {

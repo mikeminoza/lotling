@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 
-import { DESCRIPTION, SITE_URL, TAGLINE } from '@/lib/site';
+import { AUTHOR } from '@/lib/legal';
+import { BING_VERIFICATION, DESCRIPTION, GOOGLE_VERIFICATION, HOME_TITLE, SITE_URL } from '@/lib/site';
 import './globals.css';
 
 /*
@@ -33,9 +34,12 @@ const body = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `Lotling: ${TAGLINE}`, template: '%s | Lotling' },
+  title: { default: HOME_TITLE, template: '%s | Lotling' },
   description: DESCRIPTION,
   applicationName: 'Lotling',
+  authors: [{ name: AUTHOR }],
+  creator: AUTHOR,
+  publisher: 'Lotling',
   alternates: { canonical: '/' },
   openGraph: {
     title: 'Lotling, the trading journal that levels up with you',
@@ -47,6 +51,10 @@ export const metadata: Metadata = {
   },
   twitter: { card: 'summary_large_image', title: 'Lotling, the trading journal that levels up with you', description: DESCRIPTION },
   category: 'finance',
+  verification: {
+    ...(GOOGLE_VERIFICATION ? { google: GOOGLE_VERIFICATION } : {}),
+    ...(BING_VERIFICATION ? { other: { 'msvalidate.01': BING_VERIFICATION } } : {}),
+  },
 };
 
 export const viewport: Viewport = {

@@ -11,8 +11,17 @@
 const trim = (url: string) => url.replace(/\/+$/, '');
 const env = (value: string | undefined) => value?.trim() || null;
 
-/** This site's own address, for share previews and the sitemap. The app's EXPO_PUBLIC_SITE_URL is the same. */
-export const SITE_URL = trim(env(process.env.NEXT_PUBLIC_SITE_URL) ?? 'http://localhost:3000');
+/**
+ * This site's own address, for share previews, canonical links and the sitemap. The app's
+ * EXPO_PUBLIC_SITE_URL is the same. Unset on Vercel, it falls back to the project's production
+ * domain, so search engines are never sent to localhost or to a preview deployment.
+ */
+const vercelDomain = env(process.env.VERCEL_PROJECT_PRODUCTION_URL);
+export const SITE_URL = trim(env(process.env.NEXT_PUBLIC_SITE_URL) ?? (vercelDomain ? `https://${vercelDomain}` : 'http://localhost:3000'));
+
+/** Codes from Google Search Console and Bing Webmaster Tools that prove the site is yours. Optional. */
+export const GOOGLE_VERIFICATION = env(process.env.GOOGLE_SITE_VERIFICATION);
+export const BING_VERIFICATION = env(process.env.BING_SITE_VERIFICATION);
 
 /** The phone apps, Android first, each with where to get it: the Google Play listing (or an APK link)
  * and the App Store listing (or a TestFlight invite while testing). Null until it's out. */
@@ -40,7 +49,8 @@ export const CONTACT_EMAIL = env(process.env.NEXT_PUBLIC_CONTACT_EMAIL);
 /** Where the form and the early-access button point. */
 export const EARLY_ACCESS = '/#early-access';
 
-export const TAGLINE = 'Log every trade. See what you really made.';
+/** The home page's title in search results: what people search for first ("trading journal"), under 60 characters. */
+export const HOME_TITLE = 'Lotling: free trading journal app with MetaTrader 5 sync';
 /** For search results and link previews: kept under about 155 characters, where results cut off. */
 export const DESCRIPTION =
   'Lotling is a free trading journal app for Android and iPhone. It syncs with MetaTrader 5 and tells you in plain sentences what your trades say.';

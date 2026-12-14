@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 import { Bullets, DocPage, DocSection, Steps, TextLink } from '@/components/doc';
 import { MessageForm } from '@/components/message-form';
-import { AUTHOR, BACKUP_DAYS } from '@/lib/legal';
+import { AUTHOR, BACKUP_DAYS, MESSAGES_KEPT } from '@/lib/legal';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -54,6 +54,7 @@ export default function DeleteAccountPage() {
             'Your profile name and photo, and your mascot’s name and costume.',
             'Your buddy card, invite code and pairings. Your buddies stop seeing you.',
             'Your MT5 sync keys and connections. A connected EA stops syncing.',
+            'The days you used the app, and Lotling’s notes about your account.',
             'The offline copy on the phone you delete from.',
           ]}
         />
@@ -61,7 +62,7 @@ export default function DeleteAccountPage() {
 
       <DocSection title="What’s kept">
         <p>
-          Nothing on Lotling’s servers. Copies may remain in the database host’s backups for up to {BACKUP_DAYS} days, until
+          On Lotling’s servers, only the messages you sent from the website, until they’re cleared after {MESSAGES_KEPT}. Other copies may remain in the database host’s backups for up to {BACKUP_DAYS} days, until
           they’re replaced. Other phones you used keep their offline copy until you delete the app there or sign in with a
           different account. Pictures you shared yourself stay wherever you sent them.
         </p>

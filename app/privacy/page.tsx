@@ -21,7 +21,7 @@ export default function PrivacyPage() {
     <DocPage title="Privacy policy" updated={POLICY_UPDATED}>
       <p className="lede text-muted">
         Lotling is a trading journal app for Android and iPhone, made by {AUTHOR}. This page explains what Lotling keeps about you, why, who else handles
-        it, and how to delete it. Lotling has no ads, no tracking and no analytics, and your data is never sold.
+        it, and how to delete it. Lotling has no ads and no ad or analytics tools, and your data is never sold.
       </p>
 
       <DocSection title="What Lotling keeps">
@@ -49,7 +49,7 @@ export default function PrivacyPage() {
             },
             {
               lead: 'MetaTrader 5, if you connect it.',
-              text: 'The Lotling EA sends your closed trades from the computer that runs MT5. Each one carries your MT5 account number and position number, so a trade is never saved twice. While you connect, the account number and server name are kept with the code until it expires (15 minutes). Sync keys are stored only as a hash, with when each was made and last used, which version of the EA uses it, and when its trades last came in.',
+              text: 'The Lotling EA sends your closed trades from the computer that runs MT5. Each one carries your MT5 account number and position number, so a trade is never saved twice. While you connect, the account number and server name are kept with the code until it expires (15 minutes). Sync keys are stored only as a hash, with when each was made and last used, which version of the EA uses it and which MT5 and Windows versions it runs on, and when its trades last came in.',
             },
             {
               lead: 'When you use the app.',
@@ -98,7 +98,7 @@ export default function PrivacyPage() {
             },
             {
               lead: 'Lotling’s admins',
-              text: 'see your account’s email, how you sign in and how much it holds (never your trades, journal or P&L), to help you and keep Lotling running. They can suspend or delete an account that breaks the rules. Everything they do is logged.',
+              text: 'see your account’s email, how you sign in and how much it holds (not your trades, journal or P&L, unless you ask for a copy of your data), to help you and keep Lotling running. They can suspend or delete an account that breaks the rules. Everything they do is logged.',
             },
             {
               lead: 'Our email provider',

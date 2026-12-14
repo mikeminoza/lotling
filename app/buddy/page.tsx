@@ -9,7 +9,7 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
   title: 'You’re invited to be trading buddies',
-  description: 'A friend wants to keep each other honest on Lotling: level, discipline grade and streak, never money.',
+  description: 'A friend invited you to keep each other honest on Lotling: you’d see each other’s level, discipline grade and streak, never money.',
   path: '/buddy',
   index: false,
 });
