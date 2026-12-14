@@ -1,0 +1,311 @@
+@import 'tailwindcss';
+
+/*
+ * Lotling's own palette (the app's src/lib/theme.ts), plus the mascot's helmet white and visor
+ * greens. Dark by default like the app; the levels section turns helmet white.
+ */
+@theme {
+  --color-paper: #0b0b0c;
+  --color-surface: #151517;
+  --color-raised: #232326;
+  --color-rule: #242428;
+  --color-ink: #f4f4f5;
+  --color-muted: #8d8d94;
+  --color-dim: #5e5e66;
+  --color-gain: #2fd27f;
+  --color-loss: #f2566b;
+  --color-accent: #1fb26f;
+  --color-warn: #f5b54a;
+  --color-gold: #f5c84a;
+  --color-helmet: #eef0f6;
+  --color-helmet-shade: #c9cbd8;
+  --color-outline: #15151a;
+  --color-visor: #11503a;
+  --color-visor-deep: #03150e;
+  --color-visor-glow: #7dffc0;
+
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+
+  --ease-out-quart: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 100%;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-gain);
+  color: var(--color-paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-visor-glow);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Type: Archivo stretched to its widest for headlines. */
+.display {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+/* Sized so "Log every trade." (9.7em wide) fits its column without wrapping. */
+.h1 {
+  font-size: clamp(2.1rem, 9vw, 4.5rem);
+}
+
+@media (min-width: 64rem) {
+  .h1 {
+    font-size: clamp(3.4rem, 5.4vw, 4.2rem);
+  }
+}
+
+.h2 {
+  font-size: clamp(2rem, 4.2vw, 3.6rem);
+}
+
+.h3 {
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-weight: 700;
+  font-size: 1.3125rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.lede {
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  line-height: 1.6;
+  max-width: 36rem;
+  text-wrap: pretty;
+}
+
+.figures {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum', 'ss01';
+}
+
+/* Each headline line rises out of its own mask in the opening animation. */
+.line {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.line > span {
+  display: block;
+}
+
+/* Buttons: pills like the app's controls. Dark text on mint reads at 10:1. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 1rem;
+  white-space: nowrap;
+  transition:
+    transform 0.2s var(--ease-out-quart),
+    background-color 0.2s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--color-gain);
+  color: var(--color-paper);
+}
+
+.btn-primary:hover {
+  background: #4be196;
+}
+
+.btn-quiet {
+  background: var(--color-raised);
+  color: var(--color-ink);
+}
+
+.btn-quiet:hover {
+  background: #2e2e33;
+}
+
+.on-helmet .btn-quiet {
+  background: var(--color-outline);
+  color: var(--color-helmet);
+}
+
+/* The hero's field: the inside of the mascot's visor. */
+.visor-field {
+  background:
+    radial-gradient(60rem 40rem at 78% 30%, rgb(47 210 127 / 0.16), transparent 60%),
+    radial-gradient(40rem 30rem at 10% 0%, rgb(125 255 192 / 0.07), transparent 70%),
+    linear-gradient(180deg, var(--color-visor-deep) 0%, var(--color-paper) 85%);
+}
+
+/* The visor's scan lines, faint, over the hero. */
+.scanlines {
+  background-image: repeating-linear-gradient(180deg, rgb(255 255 255 / 0.025) 0 1px, transparent 1px 4px);
+  mask-image: linear-gradient(180deg, black, transparent 80%);
+}
+
+/* The mascot breathes: a squash and stretch from its feet. */
+@keyframes breathe {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  40% {
+    transform: translateY(-2.5%) scale(0.985, 1.02);
+  }
+  60% {
+    transform: translateY(-2.5%) scale(0.99, 1.015);
+  }
+}
+
+.breathe {
+  transform-origin: 50% 92%;
+  animation: breathe 2.6s ease-in-out infinite;
+}
+
+[data-paused='true'] .breathe {
+  animation-play-state: paused;
+}
+
+.mood {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.22s ease-out;
+}
+
+.mood[data-on='true'] {
+  opacity: 1;
+}
+
+/* Speech bubble with a tail pointing at the mascot. */
+.bubble {
+  position: relative;
+  background: var(--color-helmet);
+  color: var(--color-outline);
+  border-radius: 1.1rem;
+  padding: 0.7rem 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  font-weight: 500;
+  box-shadow: 0 0 0 2.5px var(--color-outline);
+}
+
+.bubble::after {
+  content: '';
+  position: absolute;
+  left: -0.45rem;
+  top: 1.1rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  background: var(--color-helmet);
+  transform: rotate(45deg);
+  box-shadow: -2.5px 2.5px 0 0 var(--color-outline);
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
+}
+
+/* Equity curve: drawn in by its stroke. */
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+/* FAQ answers open smoothly where the browser can animate to auto height. */
+details {
+  interpolate-size: allow-keywords;
+}
+
+details::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 0.3s var(--ease-out-quart),
+    content-visibility 0.3s allow-discrete;
+}
+
+details[open]::details-content {
+  block-size: auto;
+}
+
+summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+.plus {
+  transition: transform 0.3s var(--ease-out-quart);
+}
+
+details[open] .plus {
+  transform: rotate(45deg);
+}
+
+/*
+ * The opening animation brings these in. Hidden only when scripts can run it; if the script never
+ * arrives, they appear on their own after a moment.
+ */
+@keyframes appear {
+  to {
+    opacity: 1;
+  }
+}
+
+.js [data-intro] {
+  opacity: 0;
+  animation: appear 0.4s 2.5s forwards;
+}
+
+/* Once the opening animation has started, it is in charge. */
+.js.intro-ran [data-intro] {
+  animation: none;
+}
+
+/* Reduced motion: no breathing, no rising lines; fades and colour changes stay. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .breathe {
+    animation: none;
+  }
+
+  .js [data-intro] {
+    opacity: 1;
+    animation: none;
+  }
+}

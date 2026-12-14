@@ -1,0 +1,586 @@
+import Image from 'next/image';
+import type { ReactNode } from 'react';
+
+import { CostumeWall } from '@/components/costume-wall';
+import { DayDemo } from '@/components/day-demo';
+import { HelmetMark } from '@/components/helmet-mark';
+import { HeroIntro } from '@/components/hero-intro';
+import { EquityCurve, LevelStrip, RuleBars } from '@/components/scroll-moments';
+import { ANDROID_URL, APP_URL, CONTACT_EMAIL, links } from '@/lib/site';
+
+export default function Home() {
+  return (
+    <>
+      <Nav />
+      <main>
+        <Hero />
+        <TradesIn />
+        <Insights />
+        <Rules />
+        <Levels />
+        <Cooldown />
+        <Private />
+        <Faq />
+        <Closing />
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------
+
+function Container({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return <div className={`mx-auto w-full max-w-[75rem] px-5 sm:px-8 ${className}`}>{children}</div>;
+}
+
+function Nav() {
+  return (
+    <header className="sticky top-0 z-50 border-b border-white/5 bg-paper/85 backdrop-blur-xl">
+      <Container className="flex h-16 items-center gap-8">
+        <a href="#top" className="flex items-center gap-2.5 font-semibold" aria-label="Lotling, back to the top">
+          <HelmetMark size={30} id="nav-mark" />
+          <span className="display text-lg" style={{ letterSpacing: '-0.01em' }}>
+            Lotling
+          </span>
+        </a>
+        <nav className="hidden items-center gap-7 text-sm text-muted md:flex" aria-label="Sections">
+          <a className="transition-colors hover:text-ink" href="#sync">
+            MetaTrader 5
+          </a>
+          <a className="transition-colors hover:text-ink" href="#insights">
+            Insights
+          </a>
+          <a className="transition-colors hover:text-ink" href="#levels">
+            Levels
+          </a>
+          <a className="transition-colors hover:text-ink" href="#faq">
+            Questions
+          </a>
+        </nav>
+        <a href={links.signUp} className="btn btn-primary ml-auto min-h-10 px-4 text-sm">
+          Open Lotling
+        </a>
+      </Container>
+    </header>
+  );
+}
+
+function StoreButtons({ center = false }: { center?: boolean }) {
+  return (
+    <div className={`flex flex-wrap items-center gap-3 ${center ? 'justify-center' : ''}`}>
+      {ANDROID_URL ? (
+        <>
+          <a href={ANDROID_URL} className="btn btn-primary">
+            <AndroidIcon />
+            Get the Android app
+          </a>
+          <a href={links.signUp} className="btn btn-quiet">
+            Use it in your browser
+          </a>
+        </>
+      ) : (
+        <>
+          <a href={links.signUp} className="btn btn-primary">
+            Start your journal
+          </a>
+          <span className="px-2 text-sm text-muted">Android app coming soon</span>
+        </>
+      )}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------
+
+function Hero() {
+  return (
+    <section id="top" className="visor-field relative overflow-hidden">
+      <div className="scanlines pointer-events-none absolute inset-0" aria-hidden="true" />
+      <Container className="relative">
+        <HeroIntro className="grid items-center gap-14 pt-14 pb-20 sm:pt-20 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-10 lg:pt-24 lg:pb-28">
+          <div>
+            <h1 className="display h1">
+              <span className="line">
+                <span data-intro="line">Log every trade.</span>
+              </span>
+              <span className="line">
+                <span data-intro="line" className="text-gain">
+                  See what you
+                </span>
+              </span>
+              <span className="line">
+                <span data-intro="line" className="text-gain">
+                  really made.
+                </span>
+              </span>
+            </h1>
+            <p data-intro="fade" className="lede mt-7 text-muted">
+              Lotling turns your trades into plain answers: what’s working, what’s costing you, and when to stop. Its little
+              companion levels up on discipline, not profit.
+            </p>
+            <div data-intro="fade" className="mt-9">
+              <StoreButtons />
+            </div>
+            <p data-intro="fade" className="mt-5 text-sm text-muted">
+              Free. Syncs with MetaTrader 5, and imports any broker’s CSV.
+            </p>
+          </div>
+          <div className="mx-auto w-full max-w-[30rem] lg:mr-0">
+            <DayDemo />
+          </div>
+        </HeroIntro>
+      </Container>
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------
+
+function SectionHead({ title, children, tone = 'dark' }: { title: string; children?: ReactNode; tone?: 'dark' | 'light' }) {
+  return (
+    <div className="max-w-[44rem]">
+      <h2 className="display h2">{title}</h2>
+      {children && <p className={`lede mt-5 ${tone === 'dark' ? 'text-muted' : 'text-outline/70'}`}>{children}</p>}
+    </div>
+  );
+}
+
+function TradesIn() {
+  return (
+    <section id="sync" className="py-24 sm:py-32">
+      <Container>
+        <SectionHead title="Your trades come in on their own">
+          Connect MetaTrader 5 once, import from any other broker, or type a trade in seconds. Each one lands in the same
+          journal, never twice.
+        </SectionHead>
+
+        <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
+          <div>
+            <ChartMock />
+            <h3 className="h3 mt-8">MetaTrader 5, automatically</h3>
+            <p className="mt-3 max-w-[34rem] text-muted">
+              Put the Lotling EA on any chart and type the code it shows into the app. Closed positions arrive within about 30
+              seconds, with your broker’s own profit, commission and swap.
+            </p>
+            <p className="mt-3 max-w-[34rem] text-muted">It only reads closed positions. It never places, changes or closes a trade.</p>
+            <a href={links.ea} className="mt-5 inline-flex font-semibold text-gain underline-offset-4 hover:underline">
+              Download the EA
+            </a>
+          </div>
+
+          <div className="grid content-start gap-10 lg:border-l lg:border-rule lg:pl-16">
+            <div>
+              <h3 className="h3">Any broker’s export</h3>
+              <p className="mt-3 text-muted">
+                Import a CSV, an Excel file or MT5’s history report, or paste rows straight from a spreadsheet. Columns are matched
+                by name, and trades you already have are skipped.
+              </p>
+            </div>
+            <div>
+              <h3 className="h3">Or type it in</h3>
+              <p className="mt-3 text-muted">
+                Symbol, side, entry, exit, size and stop. P&amp;L and R update as you type, and a symbol you’ve traded before
+                starts with its usual size and fees.
+              </p>
+            </div>
+            <div>
+              <h3 className="h3">Works offline</h3>
+              <p className="mt-3 text-muted">
+                Everything saves on your phone first and uploads when you’re back online, in the order you made it.
+              </p>
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/** A MetaTrader chart with the EA waiting for its code, as it really appears. */
+function ChartMock() {
+  const candles = [
+    [40, 62, 48, 70], [52, 58, 44, 66], [46, 54, 38, 60], [50, 44, 40, 58], [42, 50, 36, 54], [48, 40, 34, 52],
+    [38, 46, 32, 50], [44, 36, 30, 48], [34, 42, 28, 46], [40, 30, 24, 44], [28, 36, 22, 40], [34, 26, 20, 38],
+    [24, 32, 18, 36], [30, 22, 16, 34], [20, 28, 14, 30], [26, 18, 12, 30],
+  ];
+  return (
+    <div className="overflow-hidden rounded-xl border border-rule bg-[#0d0f12] shadow-2xl shadow-black/40" aria-hidden="true">
+      <div className="flex items-center gap-2 border-b border-rule bg-[#16181c] px-3 py-2 text-xs text-muted" style={{ fontFamily: 'Tahoma, Verdana, sans-serif' }}>
+        <span className="h-2.5 w-2.5 rounded-full bg-[#3a3d44]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#3a3d44]" />
+        <span className="ml-2">EURUSD, H1</span>
+      </div>
+      <div className="relative aspect-[16/8]" style={{ fontFamily: 'Tahoma, Verdana, sans-serif' }}>
+        <svg viewBox="0 0 400 200" preserveAspectRatio="none" className="absolute inset-0 h-full w-full opacity-30">
+          {candles.map(([open, close, low, high], i) => {
+            const x = 24 + i * 23;
+            const up = close < open;
+            const color = up ? '#2FD27F' : '#F2566B';
+            const y = (v: number) => 30 + v * 2.2;
+            return (
+              <g key={i}>
+                <line x1={x} x2={x} y1={y(low)} y2={y(high)} stroke={color} strokeWidth={1} />
+                <rect x={x - 5} y={y(Math.min(open, close))} width={10} height={Math.max(2, Math.abs(close - open) * 2.2)} fill={color} />
+              </g>
+            );
+          })}
+        </svg>
+        <p className="absolute top-2 left-3 text-[0.7rem] text-[#c9ccd3]">Lotling: waiting for the code to be typed into the app.</p>
+        <div className="absolute inset-0 bg-[radial-gradient(closest-side,rgb(13_15_18/0.95)_55%,transparent)]" />
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+          <p className="text-[clamp(1.6rem,4vw,2.4rem)] font-bold tracking-[0.08em] text-[#7DFFC0]">K7P2-QX9M</p>
+          <p className="mt-2 px-4 text-[0.72rem] text-[#e4e6ea]">Enter this code in Lotling: Account &gt; Connect MetaTrader 5</p>
+          <p className="mt-1 px-4 text-[0.65rem] text-[#9a9ea8]">Codes last 15 minutes. This EA never places trades.</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------
+
+const FINDINGS = [
+  {
+    good: false,
+    title: 'After 2 losses in a row, your next trades lose',
+    detail: 'They average −$38.40 a trade over 14 trades, against +$22.10 the rest of the time.',
+    action: 'A break after the 2nd loss of the day would have saved $537.60.',
+  },
+  {
+    good: false,
+    title: 'Losses without a stop run 2.3× bigger',
+    detail: '11 losing trades had no stop. They lost $142.00 on average, against $61.70 with one.',
+    action: 'Put a stop on every trade, even a wide one.',
+  },
+  {
+    good: true,
+    title: '“Breakout” is your best setup',
+    detail: '+$1,846.20 over 22 trades, winning 64% of them.',
+    action: 'Give it your full size, and trade the setups that don’t pay smaller.',
+  },
+];
+
+function Insights() {
+  return (
+    <section id="insights" className="border-t border-rule py-24 sm:py-32">
+      <Container>
+        <SectionHead title="It tells you what your trades say">
+          Not another wall of charts. Short sentences with the numbers behind them, each with something to try, from as few as
+          10 trades.
+        </SectionHead>
+        <div className="mt-14 grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
+          <EquityCurve />
+          <ul className="divide-y divide-rule">
+            {FINDINGS.map((f) => (
+              <li key={f.title} className="py-6 first:pt-0">
+                <p className={`text-sm font-medium ${f.good ? 'text-gain' : 'text-loss'}`}>{f.good ? 'Working for you' : 'Costing you'}</p>
+                <p className="h3 mt-1.5">{f.title}</p>
+                <p className="figures mt-2 text-muted">{f.detail}</p>
+                <p className="figures mt-2 font-medium text-ink">{f.action}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+function Rules() {
+  return (
+    <section className="border-t border-rule py-24 sm:py-32">
+      <Container className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <SectionHead title="See what your rules would have saved">
+            Each week’s report card replays your trades with your rules applied, and gives your discipline a grade from A to F.
+            Here’s a month where following them would have kept $1,104.90.
+          </SectionHead>
+          <div className="mt-10 flex items-center gap-4">
+            <span className="display grid h-16 w-16 place-items-center rounded-2xl bg-gain text-3xl text-paper">B</span>
+            <p className="max-w-[20rem] text-muted">Discipline this week: stops on every trade, one day past the loss limit.</p>
+          </div>
+        </div>
+        <RuleBars />
+      </Container>
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------
+
+const XP = [
+  ['+10', 'A pre-market plan in the journal'],
+  ['+10', 'An end-of-day review'],
+  ['+5', 'A day with every trade tagged with its setup'],
+  ['+5', 'A day inside your loss limit'],
+  ['+20', 'A green week'],
+  ['+50', 'Each weekly challenge, and each badge'],
+  ['0', 'Trading more'],
+  ['0', 'Taken away for a loss'],
+] as const;
+
+function Levels() {
+  return (
+    <section id="levels" className="on-helmet bg-helmet py-24 text-outline sm:py-32">
+      <Container>
+        <SectionHead tone="light" title="It levels up on discipline, not profit">
+          Plans, reviews, stops and days inside your loss limit earn XP. Its sprout grows into a flower on the way from Rookie to
+          Legend, and its rank ring changes from Iron to a slowly turning rainbow.
+        </SectionHead>
+
+        <div className="mt-16">
+          <LevelStrip />
+        </div>
+
+        <div className="mt-24 grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
+          <div>
+            <h3 className="h3">What earns XP</h3>
+            <dl className="mt-5 divide-y divide-outline/10 border-y border-outline/10">
+              {XP.map(([xp, what]) => (
+                <div key={what} className="flex items-baseline gap-5 py-3">
+                  <dt className={`figures w-12 shrink-0 text-right font-semibold ${xp === '0' ? 'text-outline/40' : 'text-accent'}`}>{xp}</dt>
+                  <dd>{what}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div>
+            <h3 className="h3">Three challenges every Monday</h3>
+            <p className="mt-3 text-outline/70">
+              Picked from where last week was weakest, and said why: “Picked for you: 3 of 8 trades last week had no stop.”
+            </p>
+            <ul className="mt-6 space-y-3">
+              {[
+                ['Stop on every trade', 'At least 3 trades', true],
+                ['Plan ahead', 'A pre-market plan on 3 days', true],
+                ['No tilt', 'Never 3 losses in a row on one day', false],
+              ].map(([name, detail, done]) => (
+                <li key={name as string} className="flex items-center gap-4 rounded-2xl bg-white px-4 py-3.5 shadow-[0_1px_0_rgb(21_21_26/0.06)]">
+                  <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full ${done ? 'bg-accent text-white' : 'border-2 border-outline/15'}`} aria-hidden="true">
+                    {done && <CheckIcon />}
+                  </span>
+                  <span>
+                    <span className="block font-semibold">{name}</span>
+                    <span className="block text-sm text-outline/60">{detail}</span>
+                  </span>
+                  <span className="figures ml-auto text-sm font-semibold text-accent">+50 XP</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-28">
+          <SectionHead tone="light" title="20 costumes, each with its own move">
+            New ones unlock as you level up, and three come with badges. Pick one to try it on.
+          </SectionHead>
+          <div className="mt-12">
+            <CostumeWall />
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------
+
+const BOARD = [
+  { name: 'Maya', head: 'wizard', done: 3, grade: 'A', streak: 12 },
+  { name: 'You', head: 'hoodie', done: 2, grade: 'A', streak: 9, you: true },
+  { name: 'Jordan', head: 'ninja', done: 2, grade: 'B', streak: 4 },
+  { name: 'Sam', head: 'pirate', done: 1, grade: 'C', streak: 2 },
+];
+
+function Cooldown() {
+  return (
+    <section id="buddies" className="py-24 sm:py-32">
+      <Container className="grid gap-20 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <SectionHead title="Three losses in a row? It takes a nap.">
+            A 15-minute cooldown starts on its own, and crossing your daily loss limit ends the day. Anything traded during the
+            break is tagged, so you can see what it cost.
+          </SectionHead>
+          <div className="mt-10 flex items-end gap-6">
+            <Image src="/mascot/hero-sleepy.svg" alt="The mascot napping during a cooldown" width={120} height={188} className="h-auto w-32" />
+            <div className="mb-8 space-y-2">
+              <p className="figures w-fit rounded-full bg-warn/15 px-3.5 py-1.5 text-sm font-semibold text-warn">Cooldown, 14:59 left</p>
+              <p className="max-w-[16rem] text-sm text-muted">Your phone gets a notification the moment the third loss is saved.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <SectionHead title="Keep each other honest">
+            Add a friend with an invite link and you’ll see each other’s week: challenges done, discipline grade and streak.
+            Never anyone’s money.
+          </SectionHead>
+          <div className="mt-10 rounded-[1.6rem] border border-rule bg-surface p-3">
+            <p className="px-3 pt-2 pb-3 text-sm text-muted">This week with your buddies</p>
+            <ol>
+              {BOARD.map((b, i) => (
+                <li key={b.name} className={`figures flex items-center gap-3 rounded-2xl px-3 py-2.5 ${b.you ? 'bg-raised' : ''}`}>
+                  <span className="w-4 text-center text-sm font-semibold text-muted">{i + 1}</span>
+                  <Image src={`/mascot/head-${b.head}.svg`} alt="" width={104} height={104} className="h-10 w-10" />
+                  <span className="min-w-0 flex-1 font-semibold">{b.name}</span>
+                  <span className="hidden text-sm text-muted sm:inline">{b.done} of 3 challenges</span>
+                  <span className="text-sm text-muted sm:hidden">{b.done}/3</span>
+                  <span className={`grid h-7 w-7 place-items-center rounded-lg text-sm font-bold ${b.grade === 'A' ? 'bg-gain/15 text-gain' : b.grade === 'B' ? 'bg-ink/10 text-ink' : 'bg-warn/15 text-warn'}`}>
+                    {b.grade}
+                  </span>
+                  <span className="w-16 text-right text-sm text-muted">{b.streak} days</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+function Private() {
+  const items = [
+    ['No ads, no tracking', 'No analytics either, and your data is never sold.'],
+    ['Locked to you', 'Face ID or your fingerprint on your phone, and only your account can read your trades.'],
+    ['Read-only MT5', 'The EA sends closed positions and nothing else. It can’t trade.'],
+    ['Delete it any time', 'Remove your account and everything in it from the app.'],
+  ];
+  return (
+    <section className="border-t border-rule py-20">
+      <Container>
+        <h2 className="display text-[clamp(1.6rem,2.6vw,2.2rem)]">Your journal stays yours</h2>
+        <dl className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          {items.map(([title, text]) => (
+            <div key={title}>
+              <dt className="font-semibold">{title}</dt>
+              <dd className="mt-1.5 text-muted">{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </Container>
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------
+
+function Faq() {
+  const qa: [string, ReactNode][] = [
+    ['Is Lotling free?', 'Yes. Everything on this page is free to use.'],
+    [
+      'Which brokers work?',
+      'Any broker on MetaTrader 5 syncs automatically through the EA on MT5 desktop. Every other broker works through its CSV or Excel export, or MT5’s history report.',
+    ],
+    [
+      'Can the EA touch my trades?',
+      'No. It only reads positions after they close and sends them to your Lotling account. It never places, changes or closes a trade, and you can remove it from the chart any time.',
+    ],
+    [
+      'Does it work for futures, options and crypto?',
+      'Yes. Each trade has a multiplier: 1 for shares and crypto, 100 for US equity options, and the point value for futures, like 50 for ES. MT5 trades use the broker’s own profit, commission and swap.',
+    ],
+    ['Is there an iPhone app?', 'Not yet. On iPhone, Lotling works in Safari with the same account and data.'],
+    [
+      'How do I delete my account?',
+      <>
+        In the app, open Account and choose Delete account. Your trades, journal and profile go with it.{' '}
+        <a className="text-gain underline-offset-4 hover:underline" href={links.deleteAccount}>
+          See the steps
+        </a>
+        .
+      </>,
+    ],
+  ];
+  return (
+    <section id="faq" className="border-t border-rule py-24 sm:py-32">
+      <Container className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+        <h2 className="display h2">Questions</h2>
+        <div className="divide-y divide-rule border-y border-rule">
+          {qa.map(([q, a]) => (
+            <details key={q} className="group">
+              <summary className="flex items-center justify-between gap-6 py-5 text-lg font-semibold">
+                {q}
+                <span className="plus grid h-8 w-8 shrink-0 place-items-center rounded-full bg-raised text-muted group-hover:text-ink" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 12 12">
+                    <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                  </svg>
+                </span>
+              </summary>
+              <p className="max-w-[40rem] pb-6 text-muted">{a}</p>
+            </details>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+function Closing() {
+  return (
+    <section className="visor-field relative overflow-hidden border-t border-rule">
+      <Container className="flex flex-col items-center py-24 text-center sm:py-32">
+        <Image src="/mascot/hero-wink.svg" alt="" width={120} height={188} className="breathe h-auto w-36" />
+        <h2 className="display h2 mt-6 max-w-[40rem]">Start the journal you’ll actually keep</h2>
+        <p className="lede mt-5 text-muted">Log today’s trades, write two lines of review, and watch the sprout grow.</p>
+        <div className="mt-9">
+          <StoreButtons center />
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="border-t border-rule py-10 text-sm text-muted">
+      <Container className="flex flex-col gap-6 sm:flex-row sm:items-center">
+        <div className="flex items-center gap-2.5">
+          <HelmetMark size={22} id="footer-mark" />
+          <span>Made by Mike Arthur Miñoza</span>
+        </div>
+        <nav className="flex flex-wrap gap-x-6 gap-y-2 sm:ml-auto" aria-label="Footer">
+          <a className="hover:text-ink" href={APP_URL}>
+            Web app
+          </a>
+          <a className="hover:text-ink" href={links.ea}>
+            MT5 EA
+          </a>
+          <a className="hover:text-ink" href={links.privacy}>
+            Privacy policy
+          </a>
+          <a className="hover:text-ink" href={links.deleteAccount}>
+            Delete account
+          </a>
+          {CONTACT_EMAIL && (
+            <a className="hover:text-ink" href={`mailto:${CONTACT_EMAIL}`}>
+              Contact
+            </a>
+          )}
+        </nav>
+      </Container>
+    </footer>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------
+
+function AndroidIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.69-.4l-1.86 3.22A11.4 11.4 0 0 0 12 8.13c-1.77 0-3.43.39-4.89 1l-1.86-3.23a.4.4 0 1 0-.69.4L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52ZM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z"
+      />
+    </svg>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+      <path d="M3 7.4 5.8 10 11 4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
