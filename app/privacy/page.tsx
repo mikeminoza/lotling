@@ -29,7 +29,7 @@ export default function PrivacyPage() {
           items={[
             {
               lead: 'Your login.',
-              text: 'Your email address, and your password stored only as a scrambled hash. If you sign in with Google, Google shares your name, email address and the address of your Google profile picture.',
+              text: 'Your email address, and your password stored only as a scrambled hash. If you sign in with Google, Google shares your name, email address and the address of your Google profile picture. If you sign in with Apple, Apple shares the name you allow and your email address, or a private relay address if you choose to hide yours.',
             },
             {
               lead: 'Your trades.',
@@ -105,6 +105,7 @@ export default function PrivacyPage() {
               text: 'sends sign-in emails and our replies to you.',
             },
             { lead: 'Google', text: 'handles the sign-in when you choose Continue with Google.' },
+            { lead: 'Apple', text: 'handles the sign-in when you choose Continue with Apple on an iPhone.' },
             {
               lead: 'Expo',
               text: 'delivers app updates. When the app checks for one, Expo receives the app’s version, your platform and a random ID for this install.',

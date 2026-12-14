@@ -8,7 +8,7 @@
 export const AUTHOR = 'Mike Arthur Miñoza';
 
 /** Change this whenever either page's meaning changes. */
-export const POLICY_UPDATED = 'December 14, 2026';
+export const POLICY_UPDATED = 'December 15, 2026';
 
 /** The longest a deleted account can linger in the database host's backups. */
 export const BACKUP_DAYS = 30;

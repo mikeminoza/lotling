@@ -28,7 +28,7 @@ export default function DeleteAccountPage() {
       <DocSection title="Delete it in the app">
         <Steps
           items={[
-            'Open Lotling on your phone and sign in with the email or Google account you use.',
+            'Open Lotling on your phone and sign in with the email, Google or Apple account you use.',
             'Open Account, and under Delete data tap Delete account.',
             'Confirm. Your account is deleted straight away and you’re signed out.',
           ]}
@@ -49,7 +49,7 @@ export default function DeleteAccountPage() {
       <DocSection title="What’s deleted">
         <Bullets
           items={[
-            'Your login: email, password, and the link to your Google account.',
+            'Your login: email, password, and the link to your Google or Apple account.',
             'Every trade, journal entry and tag, and your daily goal, loss limit and time zone.',
             'Your profile name and photo, and your mascot’s name and costume.',
             'Your buddy card, invite code and pairings. Your buddies stop seeing you.',
