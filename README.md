@@ -6,6 +6,11 @@ access, the contact form, the privacy pages, the MT5 EA download (`public/Lotlin
 (`app/buddy`) and the auth emails' pictures (`public/email/`). See the root README's "Landing page" section for how
 it's deployed.
 
+> **Two repositories.** This folder is copied, with its history, to its own repository,
+> [mikeminoza/lotling](https://github.com/mikeminoza/lotling), which Vercel deploys. Make changes in `landing/` of
+> [mikeminoza/PnL-Tracker](https://github.com/mikeminoza/PnL-Tracker), push them, then run `node scripts/publish.mjs landing`
+> there to copy them across. Don't commit to `lotling` directly: the next copy would be refused.
+
 ```bash
 npm install
 npm run dev     # http://localhost:3000
