@@ -1,15 +1,23 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { cacheLife } from 'next/cache';
 import { ImageResponse } from 'next/og';
 
 export const alt = 'Lotling: log every trade, see what you really made';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
+/** The mascot picture, read once and kept, so the image can be made at build time instead of per request. */
+async function mascotDataUrl() {
+  'use cache';
+  cacheLife('max');
+  const mascot = await readFile(join(process.cwd(), 'public/mascot/hero-happy.svg'));
+  return `data:image/svg+xml;base64,${mascot.toString('base64')}`;
+}
+
 /** The link preview: the waving mascot beside the tagline, on the visor green. */
 export default async function Image() {
-  const mascot = await readFile(join(process.cwd(), 'public/mascot/hero-happy.svg'));
-  const src = `data:image/svg+xml;base64,${mascot.toString('base64')}`;
+  const src = await mascotDataUrl();
   return new ImageResponse(
     (
       <div

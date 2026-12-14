@@ -3,20 +3,37 @@
 import Image from 'next/image';
 import { useRef, useState, type PointerEvent } from 'react';
 import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 
 import { RANKS } from '@/lib/costumes';
 import { formatSigned } from '@/lib/demo';
 
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+gsap.registerPlugin(useGSAP);
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** Runs `enter` once, when `el` is a quarter of the way up the screen (straight away with reduced motion). */
-function onceInView(el: Element, enter: (reduce: boolean) => void) {
-  if (reduced()) return enter(true);
-  ScrollTrigger.create({ trigger: el, start: 'top 78%', once: true, onEnter: () => enter(false) });
+/**
+ * Runs `enter` once, when the top of `el` comes up past 78% of the screen's height: straight away
+ * with reduced motion, or if the page opens already scrolled past it. The browser's own
+ * IntersectionObserver does the watching, so no scroll plugin has to load. Returns a function that
+ * stops watching.
+ */
+function onceInView(el: Element, enter: (reduce: boolean) => void): () => void {
+  if (reduced()) {
+    enter(true);
+    return () => {};
+  }
+  const watch = new IntersectionObserver(
+    ([entry]) => {
+      // Still below the line: wait. Above the screen already (opened scrolled down): play it now.
+      if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
+      watch.disconnect();
+      enter(false);
+    },
+    { rootMargin: '0px 0px -22% 0px' },
+  );
+  watch.observe(el);
+  return () => watch.disconnect();
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -51,13 +68,13 @@ export function EquityCurve() {
   const [at, setAt] = useState<number | null>(null);
 
   useGSAP(
-    () => {
+    (_, contextSafe) => {
       const el = ref.current;
       if (!el) return;
       gsap.set('[data-line]', { strokeDashoffset: 1 });
       gsap.set('[data-area]', { opacity: 0 });
       if (total.current) total.current.textContent = formatSigned(0);
-      onceInView(el, (reduce) => {
+      return onceInView(el, contextSafe!((reduce: boolean) => {
         const d = reduce ? 0 : 1;
         const n = { v: 0 };
         gsap
@@ -65,7 +82,7 @@ export function EquityCurve() {
           .to('[data-line]', { strokeDashoffset: 0, duration: 1.8 * d, ease: 'power2.inOut' })
           .to('[data-area]', { opacity: 1, duration: 0.8 * d }, '-=0.7')
           .to(n, { v: FINAL, duration: 1.8 * d, ease: 'power2.inOut', onUpdate: () => total.current && (total.current.textContent = formatSigned(Math.round(n.v * 100) / 100)) }, 0);
-      });
+      }));
     },
     { scope: ref },
   );
@@ -133,13 +150,13 @@ export function RuleBars() {
   const ref = useRef<HTMLUListElement>(null);
 
   useGSAP(
-    () => {
+    (_, contextSafe) => {
       const el = ref.current;
       if (!el) return;
       gsap.set('[data-bar]', { scaleX: 0 });
-      onceInView(el, (reduce) => {
+      return onceInView(el, contextSafe!((reduce: boolean) => {
         gsap.to('[data-bar]', { scaleX: 1, duration: reduce ? 0 : 1, ease: 'power3.out', stagger: reduce ? 0 : 0.1 });
-      });
+      }));
     },
     { scope: ref },
   );
@@ -172,11 +189,11 @@ export function LevelStrip() {
   const ref = useRef<HTMLOListElement>(null);
 
   useGSAP(
-    () => {
+    (_, contextSafe) => {
       const el = ref.current;
       if (!el) return;
       gsap.set('[data-rise]', { yPercent: 35, opacity: 0 });
-      onceInView(el, (reduce) => {
+      return onceInView(el, contextSafe!((reduce: boolean) => {
         gsap.to('[data-rise]', {
           yPercent: 0,
           opacity: 1,
@@ -184,7 +201,7 @@ export function LevelStrip() {
           ease: 'back.out(1.6)',
           stagger: reduce ? 0 : 0.12,
         });
-      });
+      }));
     },
     { scope: ref },
   );

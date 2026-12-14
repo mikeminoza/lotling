@@ -5,12 +5,14 @@ import { Suspense } from 'react';
 import { BuddyInvite, InviteCard } from '@/components/buddy-invite';
 import { Container, Footer, Nav, StoreButtons } from '@/components/site-chrome';
 import { prelaunch } from '@/lib/site';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'You’re invited to be trading buddies',
   description: 'A friend wants to keep each other honest on Lotling: level, discipline grade and streak, never money.',
-  robots: { index: false },
-};
+  path: '/buddy',
+  index: false,
+});
 
 /**
  * Where a buddy invite link lands: <site>/buddy?code=K7QM3XRT (inviteLink in src/lib/buddy.ts, with

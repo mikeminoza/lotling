@@ -3,12 +3,13 @@ import type { Metadata } from 'next';
 import { Bullets, DocPage, DocSection, Steps, TextLink } from '@/components/doc';
 import { MessageForm } from '@/components/message-form';
 import { AUTHOR, BACKUP_DAYS } from '@/lib/legal';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Delete your account',
   description: 'How to delete your Lotling account and everything in it, and what’s removed.',
-  alternates: { canonical: '/delete-account' },
-};
+  path: '/delete-account',
+});
 
 /**
  * How to delete an account, for the store listings: Google Play asks for a page where people can

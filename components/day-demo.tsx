@@ -217,7 +217,7 @@ export function DayDemo() {
         </ul>
       </div>
 
-      <div data-intro="after" className="mt-4 flex flex-wrap items-center gap-2">
+      <div data-intro="after" className="mt-4 flex flex-wrap items-center gap-2" style={{ animationDelay: '1.77s' }}>
         <div className="flex rounded-full bg-surface p-1" role="group" aria-label="Pick a day">
           {SCENARIOS.map((s, i) => (
             <button

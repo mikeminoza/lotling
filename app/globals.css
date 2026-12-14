@@ -25,6 +25,7 @@
   --color-visor-glow: #7dffc0;
 
   --font-display: var(--font-archivo), system-ui, sans-serif;
+  --font-title: var(--font-archivo-title), system-ui, sans-serif;
   --font-body: var(--font-inter), system-ui, sans-serif;
 
   --ease-out-quart: cubic-bezier(0.22, 1, 0.36, 1);
@@ -59,8 +60,8 @@ body {
 
 /* Type: Archivo stretched to its widest for headlines. */
 .display {
+  /* The width (125%) is built into the font file. */
   font-family: var(--font-display);
-  font-stretch: 125%;
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 0.98;
@@ -83,8 +84,8 @@ body {
 }
 
 .h3 {
-  font-family: var(--font-display);
-  font-stretch: 112%;
+  /* The width (112%) is built into the font file. */
+  font-family: var(--font-title);
   font-weight: 700;
   font-size: 1.3125rem;
   line-height: 1.25;
@@ -282,23 +283,58 @@ details[open] .plus {
 }
 
 /*
- * The opening animation brings these in. Hidden only when scripts can run it; if the script never
- * arrives, they appear on their own after a moment.
+ * The page's one opening sequence, in CSS so it plays from the first paint instead of waiting for
+ * the scripts: the headline lines rise out of their masks, the words and buttons settle, the Today
+ * card slides up, the mascot pops onto it, then its line and the scenario buttons appear. Each
+ * element's turn is its animation-delay (set inline where several share a role). `backwards` holds
+ * an element at its start until its turn and lets go once it's done, so later animations on it
+ * (like the mascot's hop) aren't overridden.
+ *
+ * The fades start at 0.001, not 0: invisible all the same, but Chrome then counts the headline
+ * area as painted with the first frame. From 0, it counts each piece when the fade reaches it,
+ * which reports the page as loading seconds later than it does.
  */
-@keyframes appear {
-  to {
-    opacity: 1;
+@keyframes intro-rise {
+  from {
+    transform: translateY(110%);
   }
 }
 
-.js [data-intro] {
-  opacity: 0;
-  animation: appear 0.4s 2.5s forwards;
+@keyframes intro-settle {
+  from {
+    opacity: 0.001;
+    transform: translateY(var(--intro-from, 14px));
+  }
 }
 
-/* Once the opening animation has started, it is in charge. */
-.js.intro-ran [data-intro] {
-  animation: none;
+@keyframes intro-pop {
+  from {
+    opacity: 0.001;
+    transform: translateY(36px) scale(0.45);
+  }
+}
+
+[data-intro='line'] {
+  animation: intro-rise 0.95s cubic-bezier(0.23, 1, 0.32, 1) backwards;
+}
+
+[data-intro='fade'] {
+  animation: intro-settle 0.7s cubic-bezier(0.165, 0.84, 0.44, 1) 0.53s backwards;
+}
+
+[data-intro='card'] {
+  --intro-from: 32px;
+  animation: intro-settle 0.85s cubic-bezier(0.165, 0.84, 0.44, 1) 0.72s backwards;
+}
+
+[data-intro='mascot'] {
+  transform-origin: 50% 95%;
+  animation: intro-pop 0.85s cubic-bezier(0.34, 1.6, 0.64, 1) 1.07s backwards;
+}
+
+[data-intro='after'] {
+  --intro-from: 8px;
+  animation: intro-settle 0.45s cubic-bezier(0.165, 0.84, 0.44, 1) 1.67s backwards;
 }
 
 /* Reduced motion: no breathing, no rising lines; fades and colour changes stay. */
@@ -311,8 +347,7 @@ details[open] .plus {
     animation: none;
   }
 
-  .js [data-intro] {
-    opacity: 1;
+  [data-intro] {
     animation: none;
   }
 }

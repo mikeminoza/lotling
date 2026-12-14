@@ -1,20 +1,34 @@
 import type { Metadata, Viewport } from 'next';
-import { Archivo, Inter } from 'next/font/google';
+import localFont from 'next/font/local';
 
 import { DESCRIPTION, SITE_URL, TAGLINE } from '@/lib/site';
 import './globals.css';
 
-/** Headlines: Archivo stretched wide and heavy. */
-const display = Archivo({
+/*
+ * The fonts are cut down to what the site uses (see app/fonts/README.md): Archivo as two fixed
+ * styles instead of every weight and width, and Inter to the weights 400 to 700.
+ */
+
+/** Headlines: Archivo at weight 800 and 125% wide. Preloaded: the first headline is the largest thing on screen. */
+const display = localFont({
+  src: './fonts/archivo-800-wide.woff2',
+  weight: '800',
   variable: '--font-archivo',
-  subsets: ['latin'],
-  axes: ['wdth'],
+});
+
+/** Smaller titles (.h3): Archivo at weight 700 and 112% wide. Not preloaded: they're further down. */
+const title = localFont({
+  src: './fonts/archivo-700-semiwide.woff2',
+  weight: '700',
+  variable: '--font-archivo-title',
+  preload: false,
 });
 
 /** Body text and every figure: Inter, as in the app. */
-const body = Inter({
+const body = localFont({
+  src: './fonts/inter-variable-400-700.woff2',
+  weight: '400 700',
   variable: '--font-inter',
-  subsets: ['latin'],
 });
 
 export const metadata: Metadata = {
@@ -22,13 +36,17 @@ export const metadata: Metadata = {
   title: { default: `Lotling: ${TAGLINE}`, template: '%s | Lotling' },
   description: DESCRIPTION,
   applicationName: 'Lotling',
+  alternates: { canonical: '/' },
   openGraph: {
     title: 'Lotling, the trading journal that levels up with you',
     description: DESCRIPTION,
+    url: '/',
     siteName: 'Lotling',
     type: 'website',
+    locale: 'en_US',
   },
-  twitter: { card: 'summary_large_image' },
+  twitter: { card: 'summary_large_image', title: 'Lotling, the trading journal that levels up with you', description: DESCRIPTION },
+  category: 'finance',
 };
 
 export const viewport: Viewport = {
@@ -38,12 +56,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    // The inline script adds a class before React loads, so the class list differs on purpose.
-    <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
-      <head>
-        {/* Lets the CSS hide what the opening animation brings in, only when scripts can run it. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-      </head>
+    <html lang="en" className={`${display.variable} ${title.variable} ${body.variable}`}>
       <body>{children}</body>
     </html>
   );

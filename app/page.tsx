@@ -4,10 +4,10 @@ import type { ReactNode } from 'react';
 
 import { CostumeWall } from '@/components/costume-wall';
 import { DayDemo } from '@/components/day-demo';
-import { HeroIntro } from '@/components/hero-intro';
 import { MessageForm } from '@/components/message-form';
 import { EquityCurve, LevelStrip, RuleBars } from '@/components/scroll-moments';
 import { Container, Footer, Nav, StoreButtons } from '@/components/site-chrome';
+import { JsonLd, homeStructuredData, type Answered } from '@/lib/seo';
 import { CONTACT_EMAIL, EA_URL, appsOut, appsSoon, prelaunch } from '@/lib/site';
 
 export default function Home() {
@@ -27,6 +27,7 @@ export default function Home() {
         <Closing />
       </main>
       <Footer />
+      <JsonLd data={homeStructuredData(FAQ)} />
     </>
   );
 }
@@ -50,38 +51,38 @@ function Hero() {
     <section id="top" className="visor-field relative overflow-hidden">
       <div className="scanlines pointer-events-none absolute inset-0" aria-hidden="true" />
       <Container className="relative">
-        <HeroIntro className="grid items-center gap-14 pt-14 pb-20 sm:pt-20 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-10 lg:pt-24 lg:pb-28">
+        <div className="grid items-center gap-14 pt-14 pb-20 sm:pt-20 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-10 lg:pt-24 lg:pb-28">
           <div>
             <h1 className="display h1">
               <span className="line">
                 <span data-intro="line">Log every trade.</span>
               </span>
               <span className="line">
-                <span data-intro="line" className="text-gain">
+                <span data-intro="line" className="text-gain" style={{ animationDelay: '90ms' }}>
                   See what you
                 </span>
               </span>
               <span className="line">
-                <span data-intro="line" className="text-gain">
+                <span data-intro="line" className="text-gain" style={{ animationDelay: '180ms' }}>
                   really made.
                 </span>
               </span>
             </h1>
             <p data-intro="fade" className="lede mt-7 text-muted">
-              Lotling turns your trades into plain answers: what’s working, what’s costing you, and when to stop. Its little
-              companion levels up on discipline, not profit.
+              Lotling is a trading journal for your phone. It turns your trades into plain answers: what’s working, what’s
+              costing you, and when to stop. Its little companion levels up on discipline, not profit.
             </p>
-            <div data-intro="fade" className="mt-9">
+            <div data-intro="fade" className="mt-9" style={{ animationDelay: '600ms' }}>
               <StoreButtons />
             </div>
-            <p data-intro="fade" className="mt-5 text-sm text-muted">
+            <p data-intro="fade" className="mt-5 text-sm text-muted" style={{ animationDelay: '670ms' }}>
               Free. Syncs with MetaTrader 5, and imports any broker’s CSV.
             </p>
           </div>
           <div className="mx-auto w-full max-w-[30rem] lg:mr-0">
             <DayDemo />
           </div>
-        </HeroIntro>
+        </div>
       </Container>
     </section>
   );
@@ -420,39 +421,63 @@ function Private() {
 
 // ---------------------------------------------------------------------------------------------
 
-function Faq() {
-  const qa: [string, ReactNode][] = [
-    ['Is Lotling free?', 'Yes. Everything on this page is free to use.'],
-    [
-      'Which brokers work?',
-      'Any broker on MetaTrader 5 syncs automatically through the EA on MT5 desktop. Every other broker works through its CSV or Excel export, or MT5’s history report.',
-    ],
-    [
-      'Can the EA touch my trades?',
-      'No. It only reads positions after they close and sends them to your Lotling account. It never places, changes or closes a trade, and you can remove it from the chart any time.',
-    ],
-    [
-      'Does it work for futures, options and crypto?',
-      'Yes. Each trade has a multiplier: 1 for shares and crypto, 100 for US equity options, and the point value for futures, like 50 for ES. MT5 trades use the broker’s own profit, commission and swap.',
-    ],
-    ['Does it work on Android and iPhone?', phonesAnswer()],
-    [
-      'How do I delete my account?',
+/**
+ * The questions, as plain text for the structured data search engines read, with `rich` where the
+ * page shows the answer with a link.
+ */
+const FAQ: (Answered & { rich?: ReactNode })[] = [
+  { q: 'Is Lotling free?', a: 'Yes. Everything on this page is free to use, with no ads.' },
+  {
+    q: 'What is a trading journal, and why keep one?',
+    a: 'A record of every trade: what you traded, why, and how it went. Reading it back is how you find the habits that cost you, like trading on after losses or without a stop. Lotling keeps the record for you and points those habits out.',
+  },
+  {
+    q: 'Does Lotling tell me what to trade?',
+    a: 'No. It gives no signals, tips or advice. Everything it says comes from your own closed trades: which habits made you money and which cost you.',
+  },
+  {
+    q: 'Do I need to connect a broker?',
+    a: 'No. You can type trades in or import a file. Connecting MetaTrader 5 just saves you the typing.',
+  },
+  {
+    q: 'Which brokers work?',
+    a: 'Any broker on MetaTrader 5 syncs automatically through the EA on MT5 desktop. Every other broker works through its CSV or Excel export, or MT5’s history report.',
+  },
+  {
+    q: 'Does it work with MetaTrader 4?',
+    a: 'Not automatically: the EA is for MetaTrader 5. MT4 trades come in like any other broker’s, from an export saved as CSV or Excel, or rows pasted from a spreadsheet.',
+  },
+  {
+    q: 'Can the EA touch my trades?',
+    a: 'No. It only reads positions after they close and sends them to your Lotling account. It never places, changes or closes a trade, and you can remove it from the chart any time.',
+  },
+  {
+    q: 'Does it work for futures, options and crypto?',
+    a: 'Yes. Each trade has a multiplier: 1 for shares and crypto, 100 for US equity options, and the point value for futures, like 50 for ES. MT5 trades use the broker’s own profit, commission and swap.',
+  },
+  { q: 'Does it work on Android and iPhone?', a: phonesAnswer() },
+  {
+    q: 'How do I delete my account?',
+    a: 'In the app, open Account and choose Delete account. Your trades, journal and profile go with it. If you can’t get in, ask for it to be deleted on the Delete account page.',
+    rich: (
       <>
         In the app, open Account and choose Delete account. Your trades, journal and profile go with it. Can’t get in?{' '}
         <Link className="text-gain underline-offset-4 hover:underline" href="/delete-account">
           Ask for it to be deleted
         </Link>
         .
-      </>,
-    ],
-  ];
+      </>
+    ),
+  },
+];
+
+function Faq() {
   return (
     <section id="faq" className="border-t border-rule py-24 sm:py-32">
       <Container className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
         <h2 className="display h2">Questions</h2>
         <div className="divide-y divide-rule border-y border-rule">
-          {qa.map(([q, a]) => (
+          {FAQ.map(({ q, a, rich }) => (
             <details key={q} className="group">
               <summary className="flex items-center justify-between gap-6 py-5 text-lg font-semibold">
                 {q}
@@ -462,7 +487,7 @@ function Faq() {
                   </svg>
                 </span>
               </summary>
-              <p className="max-w-[40rem] pb-6 text-muted">{a}</p>
+              <p className="max-w-[40rem] pb-6 text-muted">{rich ?? a}</p>
             </details>
           ))}
         </div>

@@ -3,12 +3,13 @@ import type { Metadata } from 'next';
 import { Bullets, DocPage, DocSection, TextLink } from '@/components/doc';
 import { AUTHOR, BACKUP_DAYS, MESSAGES_KEPT, POLICY_UPDATED } from '@/lib/legal';
 import { CONTACT_EMAIL } from '@/lib/site';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Privacy policy',
   description: 'What Lotling, the trading journal, keeps about you, who handles it, and how to delete it.',
-  alternates: { canonical: '/privacy' },
-};
+  path: '/privacy',
+});
 
 /**
  * The privacy policy, for the store listings. It describes what the code actually stores: keep it in

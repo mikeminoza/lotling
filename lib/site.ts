@@ -41,5 +41,6 @@ export const CONTACT_EMAIL = env(process.env.NEXT_PUBLIC_CONTACT_EMAIL);
 export const EARLY_ACCESS = '/#early-access';
 
 export const TAGLINE = 'Log every trade. See what you really made.';
+/** For search results and link previews: kept under about 155 characters, where results cut off. */
 export const DESCRIPTION =
-  'Lotling is a trading journal app for Android and iPhone that syncs with MetaTrader 5, tells you in plain sentences what your trades say, and has a little companion that levels up on discipline, not profit.';
+  'Lotling is a free trading journal app for Android and iPhone. It syncs with MetaTrader 5 and tells you in plain sentences what your trades say.';
