@@ -49,7 +49,15 @@ export default function PrivacyPage() {
             },
             {
               lead: 'MetaTrader 5, if you connect it.',
-              text: 'The Lotling EA sends your closed trades from the computer that runs MT5. Each one carries your MT5 account number and position number, so a trade is never saved twice. While you connect, the account number and server name are kept with the code until it expires (15 minutes). Sync keys are stored only as a hash, with when each was made and last used.',
+              text: 'The Lotling EA sends your closed trades from the computer that runs MT5. Each one carries your MT5 account number and position number, so a trade is never saved twice. While you connect, the account number and server name are kept with the code until it expires (15 minutes). Sync keys are stored only as a hash, with when each was made and last used, which version of the EA uses it, and when its trades last came in.',
+            },
+            {
+              lead: 'When you use the app.',
+              text: 'The days you open Lotling, with the app’s version and whether it’s Android or iPhone, so we know how many people use it and which versions still need to work. Kept for 400 days.',
+            },
+            {
+              lead: 'When you ask for help.',
+              text: 'Our replies to your messages, and short notes about what you asked, kept with your account so whoever answers next knows what was said.',
             },
             {
               lead: 'Messages you send from this website.',
@@ -86,7 +94,15 @@ export default function PrivacyPage() {
             },
             {
               lead: 'Supabase',
-              text: 'hosts the database, sign-in, profile photos and the messages sent from this website. Each person can only reach their own rows, and only the developer can read the messages.',
+              text: 'hosts the database, sign-in, profile photos and the messages sent from this website. Each person can only reach their own rows, and only Lotling’s admins can read the messages.',
+            },
+            {
+              lead: 'Lotling’s admins',
+              text: 'see your account’s email, how you sign in and how much it holds (never your trades, journal or P&L), to help you and keep Lotling running. They can suspend or delete an account that breaks the rules. Everything they do is logged.',
+            },
+            {
+              lead: 'Our email provider',
+              text: 'sends sign-in emails and our replies to you.',
             },
             { lead: 'Google', text: 'handles the sign-in when you choose Continue with Google.' },
             {
@@ -118,7 +134,7 @@ export default function PrivacyPage() {
           Your data is kept while you have an account. Deleting your account removes it straight away; it may linger in the
           database host’s backups for up to {BACKUP_DAYS} days until they’re replaced. Unused MT5 connection codes are cleared
           out once they expire, and records of wrong codes typed in are kept for a day to stop guessing. Messages sent from this
-          website are kept for {MESSAGES_KEPT}.
+          website, and our replies, are kept for {MESSAGES_KEPT}. The days you used the app are kept for 400 days.
         </p>
       </DocSection>
 
@@ -128,6 +144,7 @@ export default function PrivacyPage() {
             'See and change your trades, journal, limits and profile in the app at any time.',
             'Delete a trade, all trades, your profile photo, a buddy or an MT5 sync key whenever you like.',
             'Delete your account and everything in it from Account › Delete account in the app, or ask for it to be deleted on this website.',
+            'Ask for a copy of everything Lotling keeps about you, by sending a message from this website. It’s emailed to your account’s address.',
             'Have a message you sent from this website deleted sooner, or take your email off the early-access list, by sending a message from the same email address.',
           ]}
         />
