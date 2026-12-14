@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import type { CSSProperties, ReactNode } from 'react';
+import { Fragment, type CSSProperties, type ReactNode } from 'react';
 
 import { AppScreens } from '@/components/app-screens';
 import { CostumeWall } from '@/components/costume-wall';
@@ -48,41 +48,64 @@ function phonesAnswer(): string {
 
 // ---------------------------------------------------------------------------------------------
 
+/** The headline's lines: the first in white, the rest in green. */
+const HEADLINE = ['Find your leaks.', 'Keep more of', 'what you make.'];
+
+/** Each line's words, numbered through the whole headline: a word's number is its turn to come into focus. */
+const HEADLINE_WORDS = HEADLINE.map((line, i) => {
+  const before = HEADLINE.slice(0, i).reduce((count, l) => count + l.split(' ').length, 0);
+  return line.split(' ').map((word, j) => ({ word, n: before + j }));
+});
+
+/**
+ * Turns for leaving: on wide screens, each piece goes out of focus in the order it came in as the
+ * page scrolls (`--k`, see the data-leave rules in globals.css).
+ */
+const leaveTurn = (k: number) => ({ '--k': k }) as CSSProperties;
+
 function Hero() {
   return (
     <section id="top" className="visor-field relative overflow-clip">
       <div className="scanlines pointer-events-none absolute inset-0" aria-hidden="true" />
       <Container className="relative">
-        <div data-leave className="grid items-center gap-14 pt-14 pb-20 sm:pt-20 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-10 lg:pt-24 lg:pb-28">
+        <div className="grid items-center gap-14 pt-14 pb-20 sm:pt-20 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-10 lg:pt-24 lg:pb-28">
           <div>
             <h1 className="display h1">
-              <span className="line">
-                <span data-intro="line">Find your leaks.</span>
-              </span>
-              <span className="line">
-                <span data-intro="line" className="text-gain" style={{ animationDelay: '90ms' }}>
-                  Keep more of
-                </span>
-              </span>
-              <span className="line">
-                <span data-intro="line" className="text-gain" style={{ animationDelay: '180ms' }}>
-                  what you make.
-                </span>
-              </span>
+              {HEADLINE_WORDS.map((words, i) => (
+                <Fragment key={i}>
+                  {i > 0 && ' '}
+                  <span data-leave="focus" className={`block ${i > 0 ? 'text-gain' : ''}`} style={leaveTurn(i)}>
+                    {words.map(({ word, n }, j) => (
+                      <Fragment key={n}>
+                        {j > 0 && ' '}
+                        <span data-intro="word" style={{ '--w': n } as CSSProperties}>
+                          {word}
+                        </span>
+                      </Fragment>
+                    ))}
+                  </span>
+                </Fragment>
+              ))}
             </h1>
-            <p data-intro="fade" className="lede mt-7 text-muted">
-              Lotling is a free trading journal for your phone. It finds the habits draining your account, like trading on after
-              two losses or skipping your stop, and shows what each one costs you in dollars. Its little mascot levels up when you
-              follow your rules, not when you get lucky.
-            </p>
-            <div data-intro="fade" className="mt-9" style={{ animationDelay: '600ms' }}>
-              <StoreButtons />
+            <div data-leave="focus" style={leaveTurn(3)}>
+              <p data-intro="soft" className="lede mt-7 text-muted" style={{ animationDelay: '480ms' }}>
+                Lotling is a free trading journal for your phone. It finds the habits draining your account, like trading on after
+                two losses or skipping your stop, and shows what each one costs you in dollars. Its little mascot levels up when you
+                follow your rules, not when you get lucky.
+              </p>
             </div>
-            <p data-intro="fade" className="mt-5 text-sm text-muted" style={{ animationDelay: '670ms' }}>
-              Free, with no ads. Syncs with MetaTrader 5 and imports from any broker.
-            </p>
+            <div data-leave="focus" style={leaveTurn(4)}>
+              <div data-intro="soft" className="mt-9" style={{ animationDelay: '580ms' }}>
+                <StoreButtons />
+              </div>
+            </div>
+            <div data-leave="focus" style={leaveTurn(5)}>
+              <p data-intro="soft" className="mt-5 text-sm text-muted" style={{ animationDelay: '660ms' }}>
+                Free, with no ads. Syncs with MetaTrader 5 and imports from any broker.
+              </p>
+            </div>
           </div>
-          <div className="mx-auto w-full max-w-[30rem] lg:mr-0">
+          <div data-leave="card" className="mx-auto w-full max-w-[30rem] lg:mr-0">
             <DayDemo />
           </div>
         </div>

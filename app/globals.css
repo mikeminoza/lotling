@@ -104,18 +104,6 @@ body {
   font-feature-settings: 'tnum', 'ss01';
 }
 
-/* Each headline line rises out of its own mask in the opening animation. */
-.line {
-  display: block;
-  overflow: clip;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-}
-
-.line > span {
-  display: block;
-}
-
 /* Buttons: pills like the app's controls. Dark text on mint reads at 10:1. */
 .btn {
   display: inline-flex;
@@ -284,8 +272,9 @@ details[open] .plus {
 
 /*
  * The page's one opening sequence, in CSS so it plays from the first paint instead of waiting for
- * the scripts: the headline lines rise out of their masks, the words and buttons settle, the Today
- * card slides up, the mascot pops onto it, then its line and the scenario buttons appear. Each
+ * the scripts: the headline's words come into focus one after another (`--w` is each word's turn),
+ * the paragraph and buttons follow more softly, the Today card slides up, the mascot pops onto it,
+ * then its line and the scenario buttons appear. Each
  * element's turn is its animation-delay (set inline where several share a role). `backwards` holds
  * an element at its start until its turn and lets go once it's done, so later animations on it
  * (like the mascot's hop) aren't overridden.
@@ -294,9 +283,12 @@ details[open] .plus {
  * area as painted with the first frame. From 0, it counts each piece when the fade reaches it,
  * which reports the page as loading seconds later than it does.
  */
-@keyframes intro-rise {
+/* Out of a soft blur, rising a little. The blur is in em so it scales with the headline. */
+@keyframes intro-focus {
   from {
-    transform: translateY(110%);
+    opacity: 0.001;
+    filter: blur(var(--intro-blur, 0.16em));
+    transform: translateY(var(--intro-from, 0.22em));
   }
 }
 
@@ -314,12 +306,15 @@ details[open] .plus {
   }
 }
 
-[data-intro='line'] {
-  animation: intro-rise 0.95s cubic-bezier(0.23, 1, 0.32, 1) backwards;
+[data-intro='word'] {
+  display: inline-block;
+  animation: intro-focus 0.9s var(--ease-out-quart) calc(var(--w, 0) * 60ms) backwards;
 }
 
-[data-intro='fade'] {
-  animation: intro-settle 0.7s cubic-bezier(0.165, 0.84, 0.44, 1) 0.53s backwards;
+[data-intro='soft'] {
+  --intro-blur: 6px;
+  --intro-from: 12px;
+  animation: intro-focus 0.9s var(--ease-out-quart) 0.5s backwards;
 }
 
 [data-intro='card'] {
@@ -339,9 +334,9 @@ details[open] .plus {
 
 /*
  * Scroll animations, driven by the scroll itself (no script): headlines rise out of a mask like the
- * hero's, text and cards settle in as they come up the window, the hero sinks back as you leave it
- * (on wide screens),
- * and the white levels section grows to the window's edges. `--i` staggers items in one row. Where
+ * hero's, text and cards settle in as they come up the window, the hero leaves as you scroll on
+ * (on wide screens: its text goes out of focus and the sample day sinks back), and the white
+ * levels section grows to the window's edges. `--i` staggers items in one row. Where
  * the browser can't tie animations to scrolling, or motion is reduced, everything simply stays put.
  * `both` holds each piece at its start until its turn, so nothing is hidden once it has been passed.
  */
@@ -387,6 +382,15 @@ details[open] .plus {
   }
 }
 
+/* The opening's focus in reverse: blurring as it sinks back and fades. */
+@keyframes focus-leave {
+  to {
+    opacity: 0.1;
+    filter: blur(10px);
+    translate: 0 2.5rem;
+  }
+}
+
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     [data-reveal] {
@@ -411,13 +415,20 @@ details[open] .plus {
     /*
      * Over the page's first 70% of a window of scrolling, however tall the hero is. Only where the
      * hero is two columns: on a phone the sample day sits below the headline, so it would already be
-     * faded by the time it's scrolled into view.
+     * faded by the time it's scrolled into view, and the text would blur while it's still being read.
+     * The text goes a piece at a time, in the order it came in (`--k`), each over 40% of a window.
      */
     @media (min-width: 64rem) {
-      [data-leave] {
+      [data-leave='card'] {
         animation: hero-leave linear both;
         animation-timeline: scroll(root);
         animation-range: 0 70vh;
+      }
+
+      [data-leave='focus'] {
+        animation: focus-leave linear both;
+        animation-timeline: scroll(root);
+        animation-range: calc(var(--k, 0) * 5vh) calc(40vh + var(--k, 0) * 5vh);
       }
     }
   }
