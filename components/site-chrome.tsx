@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 import { HelmetMark } from '@/components/helmet-mark';
+import { HomeLink } from '@/components/home-link';
 import { AUTHOR } from '@/lib/legal';
 import { EARLY_ACCESS, EA_URL, appsOut, appsSoon, prelaunch } from '@/lib/site';
 
@@ -38,12 +39,12 @@ export function Nav() {
   return (
     <header className="sticky top-0 z-50 border-b border-white/5 bg-paper/85 backdrop-blur-xl">
       <Container className="flex h-16 items-center gap-8">
-        <Link href="/" className="flex items-center gap-2.5 font-semibold" aria-label="Lotling, home">
+        <HomeLink className="flex items-center gap-2.5 font-semibold" aria-label="Lotling, home">
           <HelmetMark size={30} id="nav-mark" className="-translate-y-[5px]" />
           <span className="display text-lg" style={{ letterSpacing: '-0.01em' }}>
             Lotling
           </span>
-        </Link>
+        </HomeLink>
         <nav className="hidden items-center gap-7 text-sm text-muted md:flex" aria-label="Sections">
           {sections.map(([href, label, show]) => (
             <a key={href} className={`whitespace-nowrap transition-colors hover:text-ink ${show}`} href={href}>
