@@ -7,8 +7,8 @@ import { DayDemo } from '@/components/day-demo';
 import { HeroIntro } from '@/components/hero-intro';
 import { MessageForm } from '@/components/message-form';
 import { EquityCurve, LevelStrip, RuleBars } from '@/components/scroll-moments';
-import { Container, Footer, Nav } from '@/components/site-chrome';
-import { CONTACT_EMAIL, EARLY_ACCESS, appsOut, appsSoon, prelaunch, webApp } from '@/lib/site';
+import { Container, Footer, Nav, StoreButtons } from '@/components/site-chrome';
+import { CONTACT_EMAIL, EA_URL, appsOut, appsSoon, prelaunch } from '@/lib/site';
 
 export default function Home() {
   return (
@@ -33,50 +33,14 @@ export default function Home() {
 
 // ---------------------------------------------------------------------------------------------
 
-/**
- * A button for each phone app that's out (iPhone first), then the web app, and which phones are still
- * to come. With no app out, the web app is the main button, and with nothing out at all, early access.
- */
-function StoreButtons({ center = false }: { center?: boolean }) {
-  return (
-    <div className={`flex flex-wrap items-center gap-3 ${center ? 'justify-center' : ''}`}>
-      {appsOut.map((app, i) => (
-        <a key={app.platform} href={app.url!} className={`btn ${i === 0 ? 'btn-primary' : 'btn-quiet'}`}>
-          Get it for {app.platform}
-        </a>
-      ))}
-      {prelaunch ? (
-        <a href={EARLY_ACCESS} className="btn btn-primary">
-          Get early access
-        </a>
-      ) : webApp && appsOut.length === 0 ? (
-        <a href={webApp.signIn} className="btn btn-primary">
-          Start your journal
-        </a>
-      ) : webApp ? (
-        <a href={webApp.signIn} className="px-2 text-sm font-medium text-ink underline-offset-4 hover:underline">
-          Or use it in your browser
-        </a>
-      ) : null}
-      {appsSoon.length > 0 && <span className="px-2 text-sm text-muted">Coming soon to {appsSoon.join(' and ')}</span>}
-    </div>
-  );
-}
-
-/** Which phones it runs on, from which apps are out and whether the web app is online. */
+/** Which phones it runs on, from which apps are out. There's no browser version. */
 function phonesAnswer(): string {
   const [soon] = appsSoon;
   const out = appsOut.map((a) => a.platform);
-  if (!soon)
-    return webApp
-      ? 'Both. Get it for iPhone or Android, or use it in any browser, all with the same account and data.'
-      : 'Both. Get it for iPhone or Android, with the same account and data on each.';
-  const coming = out.length === 0 ? 'The iPhone and Android apps are both coming soon.' : `${out[0]} today, and ${soon} soon.`;
-  if (webApp) {
-    const where = out.length === 0 ? 'in any browser, on your phone or your computer' : `in the browser on ${soon === 'iPhone' ? 'an iPhone' : 'Android'}`;
-    return `${coming} Until then, Lotling works ${where}, with the same account and data.`;
-  }
-  return `${coming} Ask for early access below and you’ll hear the day ${out.length === 0 ? 'they’re' : 'it’s'} out.`;
+  const app = 'Lotling is a phone app, for Android and iPhone, with no browser version.';
+  if (!soon) return `${app} Get it for either; your account and data are the same on both.`;
+  if (out.length === 0) return `${app} Both are coming soon: ask for early access below and you’ll hear the day they’re out.`;
+  return `${app} It’s out on ${out[0]} today, and coming soon to ${soon}: ask for early access below and you’ll hear the day it’s out.`;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -152,9 +116,9 @@ function TradesIn() {
               seconds, with your broker’s own profit, commission and swap.
             </p>
             <p className="mt-3 max-w-[34rem] text-muted">It only reads closed positions. It never places, changes or closes a trade.</p>
-            {webApp && (
-              <a href={webApp.ea} className="mt-5 inline-flex font-semibold text-gain underline-offset-4 hover:underline">
-                Download the EA
+            {!prelaunch && (
+              <a href={EA_URL} download className="mt-5 inline-flex font-semibold text-gain underline-offset-4 hover:underline">
+                Download the EA for MT5 desktop
               </a>
             )}
           </div>
@@ -471,7 +435,7 @@ function Faq() {
       'Does it work for futures, options and crypto?',
       'Yes. Each trade has a multiplier: 1 for shares and crypto, 100 for US equity options, and the point value for futures, like 50 for ES. MT5 trades use the broker’s own profit, commission and swap.',
     ],
-    ['Does it work on iPhone and Android?', phonesAnswer()],
+    ['Does it work on Android and iPhone?', phonesAnswer()],
     [
       'How do I delete my account?',
       <>

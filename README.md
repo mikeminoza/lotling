@@ -1,7 +1,10 @@
 # Lotling landing page
 
-The marketing site for Lotling: a Next.js 16 app, separate from the Expo app at the repo root (which is the web app
-itself). See the root README's "Landing page" section for how it's deployed.
+Lotling's website: a Next.js 16 app, separate from the Expo app at the repo root. Lotling itself is a phone app only
+(Android and iPhone), so this is its one home on the web: the store links (coming soon until they're set), early
+access, the contact form, the privacy pages, the MT5 EA download (`public/LotlingSync.ex5`), buddy invite links
+(`app/buddy`) and the auth emails' pictures (`public/email/`). See the root README's "Landing page" section for how
+it's deployed.
 
 ```bash
 npm install
@@ -24,6 +27,6 @@ npm run lint
   changes, export these again: render each drawing still in the app's web build and save each `<svg>`.
 - `lib/costumes.ts` and `lib/demo.ts` copy the costume list, ranks, mood lines and money format from the app; keep them
   in step with `src/lib/game.ts`, `src/lib/quips.ts` and `src/lib/format.ts`.
-- Links to the web app, the App Store, Google Play and the contact address come from environment variables
-  (`.env.example`, read in `lib/site.ts`). Whatever has no address yet shows as coming soon, and with no app at all
-  the buttons ask for early access.
+- The Google Play and App Store links and the contact address come from environment variables (`.env.example`, read
+  in `lib/site.ts`). A phone without a store link shows as coming soon; with neither out, the buttons ask for early
+  access and the EA download link is hidden (the file is still served, for testers' apps).

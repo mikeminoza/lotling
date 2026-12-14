@@ -5,10 +5,14 @@
 const OUTLINE = '#15151A';
 const VISOR = { top: '#11503A', bottom: '#03150E', glow: '#7DFFC0', reflect: '#3DFFA0' };
 
-/** `id` keeps the gradients apart when the mark appears more than once on a page. */
-export function HelmetMark({ size = 32, id = 'mark' }: { size?: number; id?: string }) {
+/**
+ * `id` keeps the gradients apart when the mark appears more than once on a page. The sprout fills the
+ * top quarter of the box, so the helmet sits below its middle: next to a word, move it up with
+ * `className` (see the header and footer) so the helmet, not the box, lines up with the letters.
+ */
+export function HelmetMark({ size = 32, id = 'mark', className }: { size?: number; id?: string; className?: string }) {
   return (
-    <svg width={(size * 79) / 93.5} height={size} viewBox="20.5 -10 79 93.5" aria-hidden="true">
+    <svg width={(size * 79) / 93.5} height={size} viewBox="20.5 -10 79 93.5" aria-hidden="true" className={className}>
       <defs>
         <radialGradient id={`${id}-helmet`} cx="38%" cy="26%" r="78%">
           <stop offset="0" stopColor="#FFFFFF" />

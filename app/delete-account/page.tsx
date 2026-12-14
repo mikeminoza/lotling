@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import { Bullets, DocPage, DocSection, Steps, TextLink } from '@/components/doc';
 import { MessageForm } from '@/components/message-form';
 import { AUTHOR, BACKUP_DAYS } from '@/lib/legal';
-import { webApp } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Delete your account',
@@ -28,14 +27,7 @@ export default function DeleteAccountPage() {
       <DocSection title="Delete it in the app">
         <Steps
           items={[
-            webApp ? (
-              <>
-                Sign in to Lotling, in the app or <TextLink href={webApp.signIn}>on the web</TextLink>, with the email or Google
-                account you use.
-              </>
-            ) : (
-              'Sign in to Lotling with the email or Google account you use.'
-            ),
+            'Open Lotling on your phone and sign in with the email or Google account you use.',
             'Open Account, and under Delete data tap Delete account.',
             'Confirm. Your account is deleted straight away and you’re signed out.',
           ]}
@@ -61,7 +53,7 @@ export default function DeleteAccountPage() {
             'Your profile name and photo, and your mascot’s name and costume.',
             'Your buddy card, invite code and pairings. Your buddies stop seeing you.',
             'Your MT5 sync keys and connections. A connected EA stops syncing.',
-            'The offline copy on the phone or browser you delete from.',
+            'The offline copy on the phone you delete from.',
           ]}
         />
       </DocSection>
@@ -69,8 +61,8 @@ export default function DeleteAccountPage() {
       <DocSection title="What’s kept">
         <p>
           Nothing on Lotling’s servers. Copies may remain in the database host’s backups for up to {BACKUP_DAYS} days, until
-          they’re replaced. Other phones or browsers you used keep their offline copy until you delete the app there or sign in
-          with a different account. Pictures you shared yourself stay wherever you sent them.
+          they’re replaced. Other phones you used keep their offline copy until you delete the app there or sign in with a
+          different account. Pictures you shared yourself stay wherever you sent them.
         </p>
       </DocSection>
 

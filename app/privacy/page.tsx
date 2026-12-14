@@ -19,7 +19,7 @@ export default function PrivacyPage() {
   return (
     <DocPage title="Privacy policy" updated={POLICY_UPDATED}>
       <p className="lede text-muted">
-        Lotling is a trading journal made by {AUTHOR}. This page explains what Lotling keeps about you, why, who else handles
+        Lotling is a trading journal app for Android and iPhone, made by {AUTHOR}. This page explains what Lotling keeps about you, why, who else handles
         it, and how to delete it. Lotling has no ads, no tracking and no analytics, and your data is never sold.
       </p>
 
@@ -94,7 +94,7 @@ export default function PrivacyPage() {
             },
             {
               lead: 'Vercel',
-              text: 'hosts this website and the web app, and keeps the usual short-lived server logs (such as IP address and browser) of visits.',
+              text: 'hosts this website, and keeps the usual short-lived server logs (such as IP address and browser) of visits.',
             },
           ]}
         />

@@ -8,7 +8,7 @@ import { MESSAGE_MAX, needsEmail, needsMessage, type Kind, type SendState } from
 const CHOICES: { kind: Kind; label: string; prompt: string }[] = [
   { kind: 'question', label: 'A question', prompt: 'What would you like to know?' },
   { kind: 'idea', label: 'An idea', prompt: 'What would make Lotling better for you?' },
-  { kind: 'problem', label: 'A problem', prompt: 'What happened, and on which phone or browser?' },
+  { kind: 'problem', label: 'A problem', prompt: 'What happened, and on which phone?' },
   { kind: 'early-access', label: 'Early access', prompt: 'Anything you’d like it to do? (optional)' },
 ];
 
