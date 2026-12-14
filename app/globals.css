@@ -339,7 +339,8 @@ details[open] .plus {
 
 /*
  * Scroll animations, driven by the scroll itself (no script): headlines rise out of a mask like the
- * hero's, text and cards settle in as they come up the window, the hero sinks back as you leave it,
+ * hero's, text and cards settle in as they come up the window, the hero sinks back as you leave it
+ * (on wide screens),
  * and the white levels section grows to the window's edges. `--i` staggers items in one row. Where
  * the browser can't tie animations to scrolling, or motion is reduced, everything simply stays put.
  * `both` holds each piece at its start until its turn, so nothing is hidden once it has been passed.
@@ -407,11 +408,17 @@ details[open] .plus {
       animation-range: entry 0% entry 18rem;
     }
 
-    /* Over the page's first 70% of a window of scrolling, however tall the hero is. */
-    [data-leave] {
-      animation: hero-leave linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 70vh;
+    /*
+     * Over the page's first 70% of a window of scrolling, however tall the hero is. Only where the
+     * hero is two columns: on a phone the sample day sits below the headline, so it would already be
+     * faded by the time it's scrolled into view.
+     */
+    @media (min-width: 64rem) {
+      [data-leave] {
+        animation: hero-leave linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 70vh;
+      }
     }
   }
 }
