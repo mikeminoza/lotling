@@ -4,7 +4,7 @@ import { AUTHOR } from '@/lib/legal';
 import { DESCRIPTION, PHONE_APPS, SITE_URL } from '@/lib/site';
 
 /** The link preview picture made by app/opengraph-image.tsx. */
-const PREVIEW = { url: '/opengraph-image', width: 1200, height: 630, alt: 'Lotling: log every trade, see what you really made' };
+const PREVIEW = { url: '/opengraph-image', width: 1200, height: 630, alt: 'Lotling: find your leaks, keep more of what you make' };
 
 /**
  * A page's metadata with everything search engines and link previews read: its own title and

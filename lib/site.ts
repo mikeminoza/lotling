@@ -53,4 +53,4 @@ export const EARLY_ACCESS = '/#early-access';
 export const HOME_TITLE = 'Lotling: free trading journal app with MetaTrader 5 sync';
 /** For search results and link previews: kept under about 155 characters, where results cut off. */
 export const DESCRIPTION =
-  'Lotling is a free trading journal app for Android and iPhone. It syncs with MetaTrader 5 and tells you in plain sentences what your trades say.';
+  'Lotling is a free trading journal app for Android and iPhone. It syncs with MetaTrader 5 and shows, in dollars, which habits are costing you.';

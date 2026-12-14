@@ -57,28 +57,29 @@ function Hero() {
           <div>
             <h1 className="display h1">
               <span className="line">
-                <span data-intro="line">Log every trade.</span>
+                <span data-intro="line">Find your leaks.</span>
               </span>
               <span className="line">
                 <span data-intro="line" className="text-gain" style={{ animationDelay: '90ms' }}>
-                  See what you
+                  Keep more of
                 </span>
               </span>
               <span className="line">
                 <span data-intro="line" className="text-gain" style={{ animationDelay: '180ms' }}>
-                  really made.
+                  what you make.
                 </span>
               </span>
             </h1>
             <p data-intro="fade" className="lede mt-7 text-muted">
-              Lotling is a trading journal for your phone. It turns your trades into plain answers: what’s working, what’s
-              costing you, and when to stop. Its little companion levels up on discipline, not profit.
+              Lotling is a free trading journal for your phone. It finds the habits draining your account, like trading on after
+              two losses or skipping your stop, and shows what each one costs you in dollars. Its little mascot levels up when you
+              follow your rules, not when you get lucky.
             </p>
             <div data-intro="fade" className="mt-9" style={{ animationDelay: '600ms' }}>
               <StoreButtons />
             </div>
             <p data-intro="fade" className="mt-5 text-sm text-muted" style={{ animationDelay: '670ms' }}>
-              Free. Syncs with MetaTrader 5 and imports any broker’s CSV.
+              Free, with no ads. Syncs with MetaTrader 5 and imports from any broker.
             </p>
           </div>
           <div className="mx-auto w-full max-w-[30rem] lg:mr-0">
@@ -111,8 +112,9 @@ function Screens() {
   return (
     <section id="app" className="py-24 sm:py-32 lg:pb-16">
       <Container>
-        <SectionHead title="See inside the app">
-          Real screens from Lotling, filled with the sample trades you can load in the app with one tap.
+        <SectionHead title="Take a look inside">
+          Real screens from the app, not mockups. They show the sample trades you can load with one tap, so you can try every
+          screen before adding your own.
         </SectionHead>
         <div className="mt-14 lg:mt-4">
           <AppScreens />
@@ -126,9 +128,9 @@ function TradesIn() {
   return (
     <section id="sync" className="border-t border-rule py-24 sm:py-32">
       <Container>
-        <SectionHead title="Your trades come in on their own">
-          Connect MetaTrader 5 once, import from any other broker, or type a trade in seconds. Each one lands in the same
-          journal, never twice.
+        <SectionHead title="Your journal fills itself in">
+          Connect MetaTrader 5 once and every closed trade shows up on its own. Any other broker imports from a file, typing a
+          trade takes seconds, and nothing is ever added twice.
         </SectionHead>
 
         <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
@@ -245,9 +247,9 @@ function Insights() {
   return (
     <section id="insights" className="border-t border-rule py-24 sm:py-32">
       <Container>
-        <SectionHead title="It tells you what your trades say">
-          Not another wall of charts. Short sentences with the numbers behind them, each with something to try, from as few as
-          10 trades.
+        <SectionHead title="Plain answers, not more charts">
+          Lotling spots the habits behind your results, puts a dollar figure on each one, and gives you one thing to try next.
+          Your first findings arrive after just 10 trades.
         </SectionHead>
         <div className="mt-14 grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
           <div data-reveal>
@@ -275,8 +277,9 @@ function Rules() {
       <Container className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
           <SectionHead title="See what your rules would have saved">
-            Each week’s report card replays your trades with your rules applied, and gives your discipline a grade from A to F.
-            Here’s a month where following them would have kept $1,104.90.
+            Your weekly and monthly report cards replay your trades as if you’d followed your own rules, and grade your discipline
+            from A to F. In this sample month, sticking to them would have kept $1,104.90. Share any card as a picture, with or
+            without your dollar amounts.
           </SectionHead>
           <div className="mt-10 flex items-center gap-4">
             <span data-reveal="pop" className="display grid h-16 w-16 place-items-center rounded-2xl bg-gain text-3xl text-paper">
@@ -300,17 +303,18 @@ const XP = [
   ['+5', 'A day inside your loss limit'],
   ['+20', 'A green week'],
   ['+50', 'Each weekly challenge, and each badge'],
-  ['0', 'Trading more'],
-  ['0', 'Taken away for a loss'],
+  ['0', 'Trading more often'],
+  ['0', 'Taken away when you lose'],
 ] as const;
 
 function Levels() {
   return (
     <section id="levels" data-reveal="widen" className="on-helmet bg-helmet py-24 text-outline sm:py-32">
       <Container>
-        <SectionHead tone="light" title="It levels up on discipline, not profit">
-          Plans, reviews, tagged setups and days inside your loss limit earn XP. Its sprout grows into a flower on the way from Rookie to
-          Legend, and its rank ring changes from Iron to a slowly turning rainbow.
+        <SectionHead tone="light" title="Level up on discipline, not luck">
+          A journal only works if you keep it, so Lotling makes keeping it fun. Plans, reviews, tagged setups and days inside your
+          loss limit earn XP. Your mascot’s sprout grows into a flower on the way from Rookie to Legend, and its rank ring changes
+          from Iron to a slowly turning rainbow.
         </SectionHead>
 
         <div className="mt-16">
@@ -383,8 +387,8 @@ function Cooldown() {
       <Container className="grid gap-20 lg:grid-cols-2 lg:gap-16">
         <div>
           <SectionHead title="Three losses in a row? It takes a nap.">
-            A 15-minute cooldown starts on its own, and crossing your daily loss limit ends the day. Anything traded during the
-            break is tagged, so you can see what it cost.
+            That’s when revenge trades happen, so Lotling steps in. A 15-minute cooldown starts on its own, and crossing your daily
+            loss limit ends the day. Anything you trade during the break is tagged, so you can see what it cost.
           </SectionHead>
           <div className="mt-10 flex items-end gap-6">
             <Image data-reveal="pop" src="/mascot/hero-sleepy.svg" alt="The mascot napping during a cooldown" width={120} height={188} className="h-auto w-32" />
@@ -463,6 +467,10 @@ const FAQ: (Answered & { rich?: ReactNode })[] = [
     a: 'A record of every trade: what you traded, why, and how it went. Reading it back is how you find the habits that cost you, like trading on after losses or without a stop. Lotling keeps the record for you and points those habits out.',
   },
   {
+    q: 'How is it different from a spreadsheet?',
+    a: 'A spreadsheet only knows what you type into it. Lotling fills itself in from MetaTrader 5 or your broker’s export, works out which habits cost you money, starts a cooldown after three losses in a row, and gives you a reason to open it every day.',
+  },
+  {
     q: 'Does Lotling tell me what to trade?',
     a: 'No. It gives no signals, tips or advice. Everything it says comes from your own closed trades: which habits made you money and which cost you.',
   },
@@ -535,10 +543,11 @@ function Contact() {
       <Container className="grid items-start gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
         <div>
           <h2 data-reveal="mask" className="display h2">
-            Ask, suggest, or report a problem
+            Talk to the person who builds it
           </h2>
           <p className="lede mt-5 text-muted">
-            Lotling is made by one person, and every message is read. Ideas from traders shape what gets built next.
+            Questions, ideas and problems go straight to the one person who makes Lotling, and every message is read. Ideas from
+            traders shape what gets built next.
           </p>
           {prelaunch && (
             <p className="mt-5 text-muted">
@@ -574,7 +583,7 @@ function Closing() {
         <h2 data-reveal="mask" className="display h2 mt-6 max-w-[40rem]">
           Start the journal you’ll actually keep
         </h2>
-        <p className="lede mt-5 text-muted">Log today’s trades, write two lines of review, and watch the sprout grow.</p>
+        <p className="lede mt-5 text-muted">Free, with no ads. Bring in today’s trades, write two lines of review, and watch your sprout grow.</p>
         <div className="mt-9">
           <StoreButtons center />
         </div>

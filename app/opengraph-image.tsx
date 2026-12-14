@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { cacheLife } from 'next/cache';
 import { ImageResponse } from 'next/og';
 
-export const alt = 'Lotling: log every trade, see what you really made';
+export const alt = 'Lotling: find your leaks, keep more of what you make';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -34,8 +34,8 @@ export default async function Image() {
       >
         <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
           <div style={{ fontSize: 34, color: '#8D8D94', marginBottom: 24 }}>Lotling</div>
-          <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.02, letterSpacing: -2 }}>Log every trade.</div>
-          <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.02, letterSpacing: -2, color: '#2FD27F' }}>See what you really made.</div>
+          <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.02, letterSpacing: -2 }}>Find your leaks.</div>
+          <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.02, letterSpacing: -2, color: '#2FD27F' }}>Keep more of what you make.</div>
           <div style={{ fontSize: 30, color: '#8D8D94', marginTop: 32 }}>A trading journal that levels up on discipline.</div>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse draws plain img elements */}
