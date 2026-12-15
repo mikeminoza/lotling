@@ -86,7 +86,7 @@ export const LINES: Record<Mood, string> = {
   happy: 'Green day. Nice and steady.',
   excited: 'Daily goal hit! Protect the win and call it a day?',
   focused: 'Red day. Stick to the plan, not the P&L.',
-  worried: 'That’s three losses in a row.',
+  worried: '3 losses in a row. Step away for a bit?',
   nap: 'Rough run, so I’m napping for 15 minutes. Join me? No trades till I wake up.',
   review: 'Trades are in. Two lines of review?',
 };

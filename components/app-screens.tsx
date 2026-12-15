@@ -29,7 +29,7 @@ const SCREENS = [
   {
     src: '/screens/report-card.webp',
     title: 'A grade for discipline, not profit',
-    text: 'Each week and month is graded on stops, tagged mistakes and written plans. This month made $8,004.38 and still got an F, and following its own rules would have made $2,871.69 more.',
+    text: 'Each week and month is graded on stops, tagged mistakes, the loss limit and written plans. This month made $8,004.38 and still got an F, and following its own rules would have made $2,871.69 more.',
     alt: 'The Report card for November 2026: +$8,004.38, a discipline grade of F, and +$10,876.07 had every rule been followed.',
   },
   {

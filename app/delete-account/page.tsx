@@ -55,6 +55,7 @@ export default function DeleteAccountPage() {
             'Your buddy card, invite code and pairings. Your buddies stop seeing you.',
             'Your MT5 sync keys and connections. A connected EA stops syncing.',
             'The days you used the app, and Lotling’s notes about your account.',
+            'Your saved XP and badges, the notes that keep deleted trades from coming back, and the phones set up for notifications.',
             'The offline copy on the phone you delete from.',
           ]}
         />

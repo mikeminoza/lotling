@@ -172,8 +172,8 @@ function TradesIn() {
             <div data-reveal>
               <h3 className="h3">Any broker’s export</h3>
               <p className="mt-3 text-muted">
-                Import a CSV, an Excel file or MT5’s history report, or paste rows straight from a spreadsheet. Columns are matched
-                by name, and trades you already have are skipped.
+                Import a CSV file or MT5’s history report, or paste rows straight from a spreadsheet. Columns are matched by name,
+                and trades you already have are skipped.
               </p>
             </div>
             <div data-reveal>
@@ -318,8 +318,10 @@ const XP = [
   ['+10', 'An end-of-day review'],
   ['+5', 'A day with every trade tagged with its setup'],
   ['+5', 'A day inside your loss limit'],
+  ['+10', 'A day that reaches your daily goal'],
   ['+20', 'A green week'],
   ['+50', 'Each weekly challenge, and each badge'],
+  ['+50', 'All three challenges in one week'],
   ['0', 'Trading more often'],
   ['0', 'Taken away when you lose'],
 ] as const;
@@ -497,11 +499,11 @@ const FAQ: (Answered & { rich?: ReactNode })[] = [
   },
   {
     q: 'Which brokers work?',
-    a: 'Any broker on MetaTrader 5 syncs automatically through the EA on MT5 desktop, or imports from MT5’s history report. Every other broker works through its CSV or Excel export.',
+    a: 'Any broker on MetaTrader 5 syncs automatically through the EA on MT5 desktop, or imports from MT5’s history report. Every other broker works through its CSV export, or rows copied from a spreadsheet or the broker’s website.',
   },
   {
     q: 'Does it work with MetaTrader 4?',
-    a: 'Not automatically: the EA is for MetaTrader 5. MT4 trades come in like any other broker’s, from an export saved as CSV or Excel, or rows pasted from a spreadsheet.',
+    a: 'Not automatically: the EA is for MetaTrader 5. MT4 trades come in like any other broker’s, from a CSV file or rows pasted from a spreadsheet.',
   },
   {
     q: 'Can the EA touch my trades?',

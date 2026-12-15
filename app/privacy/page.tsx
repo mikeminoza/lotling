@@ -52,6 +52,18 @@ export default function PrivacyPage() {
               text: 'The Lotling EA sends your closed trades from the computer that runs MT5. Each one carries your MT5 account number and position number, so a trade is never saved twice. While you connect, the account number and server name are kept with the code until it expires (15 minutes). Sync keys are stored only as a hash, with when each was made and last used, which version of the EA uses it and which MT5 and Windows versions it runs on, and when its trades last came in.',
             },
             {
+              lead: 'Your progress.',
+              text: 'The XP each finished week earned, and each badge with the day you earned it, so progress you’ve earned doesn’t change later.',
+            },
+            {
+              lead: 'Trades you delete.',
+              text: 'A note of each deleted trade’s ID and when it was deleted, with the account and position number for an MT5 trade, so another phone or the next MT5 sync can’t add it back. Notes for MT5 trades are kept while you have an account, the others for 90 days.',
+            },
+            {
+              lead: 'Notifications, if you allow them.',
+              text: 'So new MT5 trades and buddy news can reach a phone while Lotling is closed: each phone’s notification address, whether it’s Android or iPhone, which of those you want, and whether the app lock is on, in which case no amounts are sent. A phone is forgotten when you sign out of it, or after 60 days without opening Lotling.',
+            },
+            {
               lead: 'When you use the app.',
               text: 'The days you open Lotling, with the app’s version and whether it’s Android or iPhone, so we know how many people use it and which versions still need to work. Kept for 400 days.',
             },
@@ -69,11 +81,11 @@ export default function PrivacyPage() {
 
       <DocSection title="What stays on your phone">
         <p>
-          These never leave your device: a copy of your data so the app works offline, the app lock setting, animation and
-          sharing choices, and which level-ups you’ve seen. The app lock uses your phone’s own fingerprint or face unlock;
-          Lotling only learns whether it succeeded. Reminders about your goal and loss limit are made on the phone, so no
-          notification address is sent anywhere. Pictures you share are made on the phone and go only where you send them.
-          The app only sees the one photo you pick for your profile.
+          These never leave your device: a copy of your data so the app works offline, the app lock setting, your reminder,
+          animation and sharing choices, and which level-ups you’ve seen. The app lock uses your phone’s own fingerprint or
+          face unlock; Lotling only learns whether it succeeded. Reminders about your goal, loss limit, daily review and
+          weekly report are made on the phone itself. Pictures you share or save are made on the phone and go only where you
+          send or save them. The app only sees the one photo you pick for your profile.
         </p>
       </DocSection>
 
@@ -108,7 +120,7 @@ export default function PrivacyPage() {
             { lead: 'Apple', text: 'handles the sign-in when you choose Continue with Apple on an iPhone.' },
             {
               lead: 'Expo',
-              text: 'delivers app updates. When the app checks for one, Expo receives the app’s version, your platform and a random ID for this install.',
+              text: 'delivers app updates, and the notifications sent while the app is closed. When the app checks for an update, Expo receives the app’s version, your platform and a random ID for this install. A notification goes from Lotling to Expo, then through Google or Apple to your phone.',
             },
             {
               lead: 'Vercel',
@@ -135,7 +147,9 @@ export default function PrivacyPage() {
           Your data is kept while you have an account. Deleting your account removes it straight away; it may linger in the
           database host’s backups for up to {BACKUP_DAYS} days until they’re replaced. Unused MT5 connection codes are cleared
           out once they expire, and records of wrong codes typed in are kept for a day to stop guessing. Messages sent from this
-          website, and our replies, are kept for {MESSAGES_KEPT}. The days you used the app are kept for 400 days.
+          website, and our replies, are kept for {MESSAGES_KEPT}. The days you used the app are kept for 400 days. Notes of deleted trades are kept for 90 days, or for an MT5 trade
+          while you have an account. A phone’s notification address is removed when you sign out of it, or after 60 days
+          unused.
         </p>
       </DocSection>
 
@@ -143,6 +157,7 @@ export default function PrivacyPage() {
         <Bullets
           items={[
             'See and change your trades, journal, limits and profile in the app at any time.',
+            'Choose which notifications you get under Account › Notifications, or turn them all off in your phone’s settings.',
             'Delete a trade, all trades, your profile photo, a buddy or an MT5 sync key whenever you like.',
             'Delete your account and everything in it from Account › Delete account in the app, or ask for it to be deleted on this website.',
             'Ask for a copy of everything Lotling keeps about you, by sending a message from this website. It’s emailed to your account’s address.',

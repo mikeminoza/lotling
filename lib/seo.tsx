@@ -68,7 +68,7 @@ export function homeStructuredData(faq: Answered[]) {
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         featureList: [
           'Syncs closed trades from MetaTrader 5 automatically',
-          'Imports CSV and Excel exports from any broker, and MT5 history reports',
+          'Imports CSV exports from any broker, and MT5 history reports',
           'Plain-language insights on what is working and what is costing you',
           'Weekly discipline report card with what your rules would have saved',
           'Daily goal, loss limit and a cooldown after three losses in a row',

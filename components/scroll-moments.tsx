@@ -135,14 +135,14 @@ export function EquityCurve() {
 }
 
 // ---------------------------------------------------------------------------------------------
-// If you'd followed your rules
+// If you'd followed your rules (the names are the app's own, from src/lib/simulate.ts)
 
 const RULES = [
-  { rule: 'Stop at the daily loss limit', saved: 412.5, trades: 9 },
+  { rule: 'Stop at your loss limit', saved: 412.5, trades: 9 },
   { rule: 'Stop after 3 losses in a row', saved: 286.2, trades: 7 },
-  { rule: 'Skip trades tagged with a mistake', saved: 655.8, trades: 14 },
+  { rule: 'Skip the mistakes', saved: 655.8, trades: 14 },
   { rule: 'Only trade with a stop', saved: 198.4, trades: 5 },
-  { rule: 'All of them at once', saved: 1104.9, trades: 26 },
+  { rule: 'With every rule followed', saved: 1104.9, trades: 26 },
 ];
 const MOST = Math.max(...RULES.map((r) => r.saved));
 
