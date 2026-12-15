@@ -57,12 +57,6 @@ const HEADLINE_WORDS = HEADLINE.map((line, i) => {
   return line.split(' ').map((word, j) => ({ word, n: before + j }));
 });
 
-/**
- * Turns for leaving: on wide screens, each piece goes out of focus in the order it came in as the
- * page scrolls (`--k`, see the data-leave rules in globals.css).
- */
-const leaveTurn = (k: number) => ({ '--k': k }) as CSSProperties;
-
 function Hero() {
   return (
     <section id="top" className="visor-field relative overflow-clip">
@@ -74,7 +68,7 @@ function Hero() {
               {HEADLINE_WORDS.map((words, i) => (
                 <Fragment key={i}>
                   {i > 0 && ' '}
-                  <span data-leave="focus" className={`block ${i > 0 ? 'text-gain' : ''}`} style={leaveTurn(i)}>
+                  <span data-leave="text" className={`block ${i > 0 ? 'text-gain' : ''}`}>
                     {words.map(({ word, n }, j) => (
                       <Fragment key={n}>
                         {j > 0 && ' '}
@@ -87,19 +81,19 @@ function Hero() {
                 </Fragment>
               ))}
             </h1>
-            <div data-leave="focus" style={leaveTurn(3)}>
+            <div data-leave="text">
               <p data-intro="soft" className="lede mt-7 text-muted" style={{ animationDelay: '480ms' }}>
                 Lotling is a free trading journal for your phone. It finds the habits draining your account, like trading on after
                 two losses or skipping your stop, and shows what each one costs you in dollars. Its little mascot levels up when you
                 follow your rules, not when you get lucky.
               </p>
             </div>
-            <div data-leave="focus" style={leaveTurn(4)}>
+            <div data-leave="text">
               <div data-intro="soft" className="mt-9" style={{ animationDelay: '580ms' }}>
                 <StoreButtons />
               </div>
             </div>
-            <div data-leave="focus" style={leaveTurn(5)}>
+            <div data-leave="text">
               <p data-intro="soft" className="mt-5 text-sm text-muted" style={{ animationDelay: '660ms' }}>
                 Free, with no ads. Syncs with MetaTrader 5 and imports from any broker.
               </p>
