@@ -161,11 +161,10 @@ function TradesIn() {
               seconds, with your broker’s own profit, commission and swap.
             </p>
             <p data-reveal className="mt-3 max-w-[34rem] text-muted">It only reads closed positions. It never places, changes or closes a trade.</p>
-            {!prelaunch && (
-              <a href={EA_URL} download className="mt-5 inline-flex font-semibold text-gain underline-offset-4 hover:underline">
-                Download the EA for MT5 desktop
-              </a>
-            )}
+            {/* Shown before the apps are out too: testers with an early build need it from here. */}
+            <a href={EA_URL} download className="mt-5 inline-flex font-semibold text-gain underline-offset-4 hover:underline">
+              Download the EA for MT5 desktop
+            </a>
           </div>
 
           <div className="grid content-start gap-10 lg:border-l lg:border-rule lg:pl-16">

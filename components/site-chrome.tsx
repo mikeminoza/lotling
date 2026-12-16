@@ -58,9 +58,10 @@ export function Nav() {
   );
 }
 
+/** The footer's links. The EA is a file, so it's a plain download link, never a page of the site. */
 export function Footer() {
   const links: [string, string][] = [
-    ...(prelaunch ? [] : ([[EA_URL, 'MT5 EA']] as [string, string][])),
+    [EA_URL, 'MT5 EA'],
     ['/#contact', 'Contact'],
     ['/privacy', 'Privacy policy'],
     ['/delete-account', 'Delete account'],
@@ -74,7 +75,11 @@ export function Footer() {
         </div>
         <nav className="flex flex-wrap gap-x-6 gap-y-2 sm:ml-auto" aria-label="Footer">
           {links.map(([href, label]) =>
-            href.startsWith('/') && !href.includes('#') ? (
+            href === EA_URL ? (
+              <a key={label} className="hover:text-ink" href={href} download>
+                {label}
+              </a>
+            ) : href.startsWith('/') && !href.includes('#') ? (
               <Link key={label} className="hover:text-ink" href={href}>
                 {label}
               </Link>

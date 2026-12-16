@@ -37,4 +37,4 @@ npm run lint
   in step with `src/lib/game.ts`, `src/lib/quips.ts` and `src/lib/format.ts`.
 - The Google Play and App Store links and the contact address come from environment variables (`.env.example`, read
   in `lib/site.ts`). A phone without a store link shows as coming soon; with neither out, the buttons ask for early
-  access and the EA download link is hidden (the file is still served, for testers' apps).
+  access. The EA download link shows either way, for testers with an early build.
