@@ -37,7 +37,7 @@ export default function PrivacyPage() {
             },
             {
               lead: 'Your journal and limits.',
-              text: 'Each day’s plan and review, your daily goal and loss limit, and your phone’s time zone, so trades land on the right day.',
+              text: 'Each day’s plan and review, your daily goal, loss limit and account currency, and your phone’s time zone, so trades land on the right day.',
             },
             {
               lead: 'Your profile and mascot.',

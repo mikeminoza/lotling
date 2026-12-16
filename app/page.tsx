@@ -84,8 +84,8 @@ function Hero() {
             <div data-leave="text">
               <p data-intro="soft" className="lede mt-7 text-muted" style={{ animationDelay: '480ms' }}>
                 Lotling is a free trading journal for your phone. It finds the habits draining your account, like trading on after
-                two losses or skipping your stop, and shows what each one costs you in dollars. Its little mascot levels up when you
-                follow your rules, not when you get lucky.
+                two losses or skipping your stop, and shows what each one costs you, in your account’s currency. Its little
+                mascot levels up when you follow your rules, not when you get lucky.
               </p>
             </div>
             <div data-leave="text">
@@ -264,7 +264,7 @@ function Insights() {
     <section id="insights" className="border-t border-rule py-24 sm:py-32">
       <Container>
         <SectionHead title="Plain answers, not more charts">
-          Lotling spots the habits behind your results, puts a dollar figure on each one, and gives you one thing to try next.
+          Lotling spots the habits behind your results, puts a price on each one, and gives you one thing to try next.
           Your first findings arrive after just 10 trades.
         </SectionHead>
         <div className="mt-14 grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
@@ -295,7 +295,7 @@ function Rules() {
           <SectionHead title="See what your rules would have saved">
             Your weekly and monthly report cards replay your trades as if you’d followed your own rules, and grade your discipline
             from A to F. In this sample month, sticking to them would have kept $1,104.90. Share any card as a picture, with or
-            without your dollar amounts.
+            without your amounts.
           </SectionHead>
           <div className="mt-10 flex items-center gap-4">
             <span data-reveal="pop" className="display grid h-16 w-16 place-items-center rounded-2xl bg-gain text-3xl text-paper">
